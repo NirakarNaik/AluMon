@@ -391,10 +391,116 @@
             </table>
           </div>
         </section>
-        <!-- Stage 11d: Admin dialogs will be placed here -->
       </main>
     </div>
   </div>
+
+  <!-- Stage 11d: Admin Dialogs -->
+  <dialog id="admin-alumni-dialog" class="dialog dialog--form" aria-labelledby="admin-alumni-dialog-title">
+    <div class="dialog__header">
+      <h2 id="admin-alumni-dialog-title" class="dialog__title">Add or Edit Alumni</h2>
+      <button type="button" id="admin-alumni-close-btn" class="btn btn--icon" data-dialog-close="admin-alumni-dialog" aria-label="Close alumni form dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="admin-alumni-form" class="form">
+        <div class="form-group">
+          <label for="admin-field-name" class="form-label">Name</label>
+          <input type="text" id="admin-field-name" name="name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-company" class="form-label">Company</label>
+          <input type="text" id="admin-field-company" name="company" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-designation" class="form-label">Designation</label>
+          <input type="text" id="admin-field-designation" name="designation" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-year" class="form-label">Graduation Year</label>
+          <input type="number" id="admin-field-year" name="graduation_year" class="form-input" min="1950" max="2035" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-stack" class="form-label">Tech Stack (comma-separated)</label>
+          <input type="text" id="admin-field-stack" name="tech_stack" class="form-input" placeholder="e.g. JavaScript,Node.js,PostgreSQL">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-linkedin" class="form-label">LinkedIn URL</label>
+          <input type="url" id="admin-field-linkedin" name="linkedin" class="form-input" placeholder="https://www.linkedin.com/in/username">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-city" class="form-label">City</label>
+          <input type="text" id="admin-field-city" name="city" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-country" class="form-label">Country</label>
+          <input type="text" id="admin-field-country" name="country" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-lat" class="form-label">Latitude</label>
+          <input type="number" id="admin-field-lat" name="latitude" class="form-input" step="any">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-lng" class="form-label">Longitude</label>
+          <input type="number" id="admin-field-lng" name="longitude" class="form-input" step="any">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-email" class="form-label">Email (optional)</label>
+          <input type="email" id="admin-field-email" name="email" class="form-input" placeholder="alumni@example.com">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-rarity" class="form-label">Card Rarity</label>
+          <select id="admin-field-rarity" name="rarity" class="form-select">
+            <option value="common">Common</option>
+            <option value="rare">Rare</option>
+            <option value="epic">Epic</option>
+            <option value="legendary">Legendary</option>
+          </select>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="admin-alumni-cancel-btn" class="btn btn--ghost" data-dialog-close="admin-alumni-dialog">Cancel</button>
+          <button type="submit" id="admin-alumni-save-btn" class="btn btn--primary">Save Alumni</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="admin-confirm-dialog" class="dialog dialog--confirm" aria-labelledby="admin-confirm-title">
+    <div class="dialog__header">
+      <h2 id="admin-confirm-title" class="dialog__title">Confirm Deletion</h2>
+      <button type="button" id="admin-confirm-close-btn" class="btn btn--icon" data-dialog-close="admin-confirm-dialog" aria-label="Close confirmation dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <p id="admin-confirm-message" class="dialog__text">Are you sure you want to remove this alumni record from the directory?</p>
+      <div class="dialog__actions">
+        <button type="button" id="admin-confirm-cancel-btn" class="btn btn--ghost" data-dialog-close="admin-confirm-dialog">Cancel</button>
+        <button type="button" id="admin-confirm-delete-btn" class="btn btn--danger" data-action="confirm-delete">Delete Record</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="admin-upload-result-dialog" class="dialog dialog--result" aria-labelledby="admin-upload-result-title">
+    <div class="dialog__header">
+      <h2 id="admin-upload-result-title" class="dialog__title">Upload Summary</h2>
+      <button type="button" id="admin-upload-result-close-btn" class="btn btn--icon" data-dialog-close="admin-upload-result-dialog" aria-label="Close upload summary dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <p class="dialog__text">Batch import summary placeholder — results will populate after SheetJS parsing is connected.</p>
+      <dl class="result-summary">
+        <div class="result-summary__item"><dt>Successfully Imported</dt><dd id="result-imported-count">0</dd></div>
+        <div class="result-summary__item"><dt>Duplicate Records</dt><dd id="result-duplicate-count">0</dd></div>
+        <div class="result-summary__item"><dt>Invalid Records</dt><dd id="result-invalid-count">0</dd></div>
+      </dl>
+      <div class="dialog__actions">
+        <button type="button" id="admin-upload-result-done-btn" class="btn btn--primary" data-dialog-close="admin-upload-result-dialog">Done</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Mobile Navigation Drawer Placeholder -->
   <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">

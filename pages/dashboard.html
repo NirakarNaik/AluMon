@@ -216,7 +216,83 @@
           </div>
         </section>
 
-        <!-- Stage 2b: Statistics cards will be placed here -->
+        <!-- Stage 2b: Statistics Cards Section -->
+        <section id="dashboard-stats" class="dashboard-section" aria-labelledby="stats-heading">
+          <div class="section-header">
+            <h2 id="stats-heading" class="section-header__title">Network Overview</h2>
+            <p class="section-header__subtitle">Sample platform metrics representing the alumni community.</p>
+          </div>
+
+          <div class="stats-grid" data-demo="true">
+            <article id="stat-total-alumni" class="stat-card" data-stat-key="total-alumni">
+              <div class="stat-card__header">
+                <h3 class="stat-card__label">Total Alumni</h3>
+                <span class="stat-card__icon" aria-hidden="true">
+                  <i data-lucide="users" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="stat-card__value" data-count-target="total-alumni">2,450</p>
+              <div class="stat-card__footer">
+                <p class="stat-card__description">Registered profiles in AlumonDex</p>
+                <span class="stat-card__trend stat-card__trend--up" data-trend="up">
+                  <i data-lucide="trending-up" aria-hidden="true"></i>
+                  <span>+12% this year</span>
+                </span>
+              </div>
+            </article>
+
+            <article id="stat-available-mentors" class="stat-card" data-stat-key="available-mentors">
+              <div class="stat-card__header">
+                <h3 class="stat-card__label">Available Mentors</h3>
+                <span class="stat-card__icon" aria-hidden="true">
+                  <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="stat-card__value" data-count-target="available-mentors">320</p>
+              <div class="stat-card__footer">
+                <p class="stat-card__description">Alumni open for career guidance</p>
+                <span class="stat-card__trend stat-card__trend--up" data-trend="up">
+                  <i data-lucide="trending-up" aria-hidden="true"></i>
+                  <span>+18 this month</span>
+                </span>
+              </div>
+            </article>
+
+            <article id="stat-companies" class="stat-card" data-stat-key="companies">
+              <div class="stat-card__header">
+                <h3 class="stat-card__label">Companies</h3>
+                <span class="stat-card__icon" aria-hidden="true">
+                  <i data-lucide="building-2" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="stat-card__value" data-count-target="companies">180</p>
+              <div class="stat-card__footer">
+                <p class="stat-card__description">Organisations across tech and business</p>
+                <span class="stat-card__trend stat-card__trend--up" data-trend="up">
+                  <i data-lucide="trending-up" aria-hidden="true"></i>
+                  <span>+9 new this quarter</span>
+                </span>
+              </div>
+            </article>
+
+            <article id="stat-countries" class="stat-card" data-stat-key="countries">
+              <div class="stat-card__header">
+                <h3 class="stat-card__label">Countries</h3>
+                <span class="stat-card__icon" aria-hidden="true">
+                  <i data-lucide="globe" aria-hidden="true"></i>
+                </span>
+              </div>
+              <p class="stat-card__value" data-count-target="countries">32</p>
+              <div class="stat-card__footer">
+                <p class="stat-card__description">Global regions mapped on WorldQuest</p>
+                <span class="stat-card__trend stat-card__trend--up" data-trend="up">
+                  <i data-lucide="trending-up" aria-hidden="true"></i>
+                  <span>+3 regions added</span>
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
         <!-- Stage 2c: Quick actions will be placed here -->
         <!-- STAGE 3: Featured alumni, recent activity, chart containers, and loading states will be placed here -->
       </main>

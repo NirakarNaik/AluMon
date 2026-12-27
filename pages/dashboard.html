@@ -182,9 +182,43 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stages 2 & 3) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGE 2 & STAGE 3: Dashboard layout and content will be placed here -->
+        <!-- Stage 2a: Welcome Panel -->
+        <section id="dashboard-welcome" class="welcome-panel" aria-labelledby="welcome-heading" data-demo="true">
+          <div class="welcome-panel__intro">
+            <div class="welcome-panel__avatar-wrap">
+              <img id="trainer-avatar" class="avatar avatar--lg welcome-panel__avatar" src="https://placehold.co/96x96/202C42/F8FAFC?text=TN" alt="Rohan Kulkarni trainer avatar" width="80" height="80">
+            </div>
+            <div class="welcome-panel__copy">
+              <h1 id="welcome-heading" class="welcome-panel__title">Welcome back, Trainer!</h1>
+              <p class="welcome-panel__subtitle">Your next connection is waiting to be discovered.</p>
+              <div class="welcome-panel__badges">
+                <span id="trainer-achievement-badge" class="badge badge--achievement" data-achievement="network-explorer">
+                  <i data-lucide="award" aria-hidden="true"></i>
+                  <span>Network Explorer</span>
+                </span>
+                <span class="badge badge--availability badge--available">Demo Data</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="trainer-progress-card" class="trainer-xp" data-trainer-level="12" data-trainer-xp="2450" data-trainer-xp-next="3000">
+            <div class="trainer-xp__header">
+              <span id="trainer-level" class="trainer-xp__level">Level 12</span>
+              <span id="trainer-xp-value" class="trainer-xp__points">2,450 / 3,000 XP</span>
+            </div>
+            <div class="trainer-xp__bar-wrap">
+              <label for="trainer-xp-progress" class="sr-only">Experience points progress toward Level 13</label>
+              <progress id="trainer-xp-progress" class="progress-bar trainer-xp__progress" max="3000" value="2450">2,450 of 3,000 XP</progress>
+            </div>
+            <p class="trainer-xp__hint">550 XP remaining to reach Level 13.</p>
+          </div>
+        </section>
+
+        <!-- Stage 2b: Statistics cards will be placed here -->
+        <!-- Stage 2c: Quick actions will be placed here -->
+        <!-- STAGE 3: Featured alumni, recent activity, chart containers, and loading states will be placed here -->
       </main>
     </div>
   </div>

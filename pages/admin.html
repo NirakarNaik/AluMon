@@ -250,7 +250,73 @@
           </div>
         </section>
 
-        <!-- Stage 11b: Upload preview table and import summary will be placed here -->
+        <!-- Stage 11b: Upload Preview Table & Import Summary -->
+        <section id="admin-preview-section" class="admin-section" aria-labelledby="admin-preview-heading" data-demo="true">
+          <div class="section-header">
+            <h2 id="admin-preview-heading" class="section-header__title">Upload Preview</h2>
+            <p class="section-header__subtitle">Sample parsed rows demonstrating validation status before import.</p>
+          </div>
+
+          <div class="import-summary" aria-label="Import summary counts">
+            <article id="import-summary-success" class="stat-card" data-validation-status="valid">
+              <h3 class="stat-card__label">Successfully Imported</h3>
+              <p id="import-count-success" class="stat-card__value" data-count-target="imported">0</p>
+              <p class="stat-card__description">Records passing all required checks</p>
+            </article>
+            <article id="import-summary-duplicates" class="stat-card" data-validation-status="duplicate">
+              <h3 class="stat-card__label">Duplicate Records</h3>
+              <p id="import-count-duplicates" class="stat-card__value" data-count-target="duplicates">0</p>
+              <p class="stat-card__description">Matching existing alumni profiles</p>
+            </article>
+            <article id="import-summary-invalid" class="stat-card" data-validation-status="invalid">
+              <h3 class="stat-card__label">Invalid Records</h3>
+              <p id="import-count-invalid" class="stat-card__value" data-count-target="invalid">0</p>
+              <p class="stat-card__description">Rows missing required columns or data</p>
+            </article>
+          </div>
+
+          <div class="table-wrapper" role="region" aria-labelledby="admin-preview-heading" tabindex="0">
+            <table id="admin-upload-preview-table" class="data-table">
+              <caption class="sr-only">Preview of alumni rows parsed from Excel upload</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Company</th>
+                  <th scope="col">Designation</th>
+                  <th scope="col">Graduation Year</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Validation Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-upload-preview-body" data-state="ready">
+                <tr data-validation-status="valid">
+                  <td>Aarav Sharma</td>
+                  <td>Google</td>
+                  <td>Software Engineer</td>
+                  <td>2021</td>
+                  <td>Bengaluru, India</td>
+                  <td><span class="badge badge--status badge--accepted">Valid</span></td>
+                </tr>
+                <tr data-validation-status="duplicate">
+                  <td>Riya Mehta</td>
+                  <td>Microsoft</td>
+                  <td>Product Manager</td>
+                  <td>2019</td>
+                  <td>Hyderabad, India</td>
+                  <td><span class="badge badge--status badge--pending">Duplicate</span></td>
+                </tr>
+                <tr data-validation-status="invalid">
+                  <td>Sample Incomplete Row</td>
+                  <td>Unknown</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Missing Coordinates</td>
+                  <td><span class="badge badge--status badge--declined">Invalid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
         <!-- Stage 11c: Directory management section will be placed here -->
         <!-- Stage 11d: Admin dialogs will be placed here -->
       </main>

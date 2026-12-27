@@ -317,7 +317,80 @@
             </table>
           </div>
         </section>
-        <!-- Stage 11c: Directory management section will be placed here -->
+        <!-- Stage 11c: Directory Management Section -->
+        <section id="manage-directory-section" class="admin-section" aria-labelledby="manage-directory-heading" data-demo="true">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="manage-directory-heading" class="section-header__title">Manage Directory</h2>
+              <p class="section-header__subtitle">Review, search, add, edit, or delete alumni records (<span id="manage-total-count" data-count-target="managed-alumni">2,450</span> total).</p>
+            </div>
+            <button type="button" id="admin-add-alumni-btn" class="btn btn--primary" data-action="add-alumni" data-dialog-open="admin-alumni-dialog" aria-haspopup="dialog" aria-controls="admin-alumni-dialog">
+              <i data-lucide="user-plus" aria-hidden="true"></i>
+              <span>Add Alumni</span>
+            </button>
+          </div>
+
+          <form id="admin-manage-search-form" class="search-form" role="search" action="admin.html#manage-directory-section" method="get">
+            <label for="admin-manage-search-input" class="sr-only">Search alumni records to manage</label>
+            <input type="search" id="admin-manage-search-input" name="manage_q" class="form-input" placeholder="Search alumni by name, company or city...">
+            <button type="submit" id="admin-manage-search-btn" class="btn btn--secondary">Search</button>
+          </form>
+
+          <div class="table-wrapper" role="region" aria-labelledby="manage-directory-heading" tabindex="0">
+            <table id="admin-directory-table" class="data-table">
+              <caption class="sr-only">Registered alumni records with edit and delete controls</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Company</th>
+                  <th scope="col">Designation</th>
+                  <th scope="col">Graduation Year</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Rarity</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-directory-body" data-state="ready">
+                <tr data-alumni-id="101" data-rarity="rare">
+                  <td>Aarav Sharma</td>
+                  <td>Google</td>
+                  <td>Software Engineer</td>
+                  <td>2021</td>
+                  <td>Bengaluru, India</td>
+                  <td><span class="badge badge--rarity badge--rare">Rare</span></td>
+                  <td class="data-table__actions">
+                    <button type="button" id="admin-edit-btn-101" class="btn btn--ghost" data-action="edit-alumni" data-alumni-id="101" data-dialog-open="admin-alumni-dialog" aria-label="Edit Aarav Sharma">Edit</button>
+                    <button type="button" id="admin-delete-btn-101" class="btn btn--danger" data-action="delete-alumni" data-alumni-id="101" data-dialog-open="admin-confirm-dialog" aria-label="Delete Aarav Sharma">Delete</button>
+                  </td>
+                </tr>
+                <tr data-alumni-id="104" data-rarity="epic">
+                  <td>Ananya Das</td>
+                  <td>NVIDIA</td>
+                  <td>AI Engineer</td>
+                  <td>2020</td>
+                  <td>San Francisco, USA</td>
+                  <td><span class="badge badge--rarity badge--epic">Epic</span></td>
+                  <td class="data-table__actions">
+                    <button type="button" id="admin-edit-btn-104" class="btn btn--ghost" data-action="edit-alumni" data-alumni-id="104" data-dialog-open="admin-alumni-dialog" aria-label="Edit Ananya Das">Edit</button>
+                    <button type="button" id="admin-delete-btn-104" class="btn btn--danger" data-action="delete-alumni" data-alumni-id="104" data-dialog-open="admin-confirm-dialog" aria-label="Delete Ananya Das">Delete</button>
+                  </td>
+                </tr>
+                <tr data-alumni-id="105" data-rarity="legendary">
+                  <td>Dev Malhotra</td>
+                  <td>NovaStack Labs</td>
+                  <td>Founder</td>
+                  <td>2017</td>
+                  <td>Singapore</td>
+                  <td><span class="badge badge--rarity badge--legendary">Legendary</span></td>
+                  <td class="data-table__actions">
+                    <button type="button" id="admin-edit-btn-105" class="btn btn--ghost" data-action="edit-alumni" data-alumni-id="105" data-dialog-open="admin-alumni-dialog" aria-label="Edit Dev Malhotra">Edit</button>
+                    <button type="button" id="admin-delete-btn-105" class="btn btn--danger" data-action="delete-alumni" data-alumni-id="105" data-dialog-open="admin-confirm-dialog" aria-label="Delete Dev Malhotra">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
         <!-- Stage 11d: Admin dialogs will be placed here -->
       </main>
     </div>

@@ -338,7 +338,78 @@
               <!-- Stage 8c: Map loading and empty-result overlays will be placed here -->
             </div>
 
-            <!-- Stage 8a: Selected city information side panel will be placed here -->
+            <!-- Stage 8a: Selected City Information Side Panel -->
+            <aside id="map-city-panel" class="city-panel" aria-labelledby="city-panel-heading" data-city="Bengaluru" data-country="India" data-lat="12.9716" data-lng="77.5946" data-demo="true">
+              <div class="city-panel__header">
+                <div class="city-panel__title-group">
+                  <h3 id="city-panel-heading" class="city-panel__city">Bengaluru</h3>
+                  <p id="city-panel-country" class="city-panel__country">India</p>
+                </div>
+                <span id="city-panel-count" class="badge badge--achievement" data-count-target="city-alumni">620 Alumni</span>
+              </div>
+
+              <div class="city-panel__section">
+                <h4 class="city-panel__section-title">Top Companies</h4>
+                <ul id="city-top-companies" class="badge-list" aria-label="Top companies in Bengaluru">
+                  <li class="badge badge--skill">Google</li>
+                  <li class="badge badge--skill">Razorpay</li>
+                  <li class="badge badge--skill">Microsoft</li>
+                  <li class="badge badge--skill">Amazon</li>
+                </ul>
+              </div>
+
+              <div class="city-panel__section">
+                <h4 class="city-panel__section-title">Popular Tech Stacks</h4>
+                <ul id="city-top-stacks" class="badge-list" aria-label="Most popular tech stacks in Bengaluru">
+                  <li class="badge badge--skill">JavaScript</li>
+                  <li class="badge badge--skill">Node.js</li>
+                  <li class="badge badge--skill">Go</li>
+                  <li class="badge badge--skill">Kubernetes</li>
+                  <li class="badge badge--skill">PostgreSQL</li>
+                </ul>
+              </div>
+
+              <div class="city-panel__section">
+                <h4 class="city-panel__section-title">Alumni in Bengaluru</h4>
+                <div id="city-alumni-list" class="city-alumni-list" role="list" aria-label="Alumni located in Bengaluru">
+                  <article id="map-alumni-101" class="alumni-card alumni-card--compact alumni-card--rare" role="listitem" data-alumni-id="101" data-rarity="rare" data-company="Google" data-city="Bengaluru" data-country="India" data-graduation-year="2021">
+                    <div class="alumni-card__header">
+                      <span class="badge badge--rarity badge--rare">Rare</span>
+                      <span class="badge badge--availability badge--available">Mentor Open</span>
+                    </div>
+                    <div class="alumni-card__body">
+                      <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/06B6D4?text=AS" alt="Aarav Sharma avatar" width="40" height="40">
+                      <div class="alumni-card__identity">
+                        <h5 class="alumni-card__name">Aarav Sharma</h5>
+                        <p class="alumni-card__designation">Software Engineer · Google</p>
+                      </div>
+                    </div>
+                    <div class="alumni-card__footer">
+                      <span class="alumni-card__year">2021</span>
+                      <a id="map-profile-link-101" href="profile.html?id=101" class="btn btn--secondary">View Profile</a>
+                    </div>
+                  </article>
+
+                  <article id="map-alumni-103" class="alumni-card alumni-card--compact alumni-card--common" role="listitem" data-alumni-id="103" data-rarity="common" data-company="Razorpay" data-city="Bengaluru" data-country="India" data-graduation-year="2023">
+                    <div class="alumni-card__header">
+                      <span class="badge badge--rarity badge--common">Common</span>
+                      <span class="badge badge--availability badge--unavailable">Mentor Full</span>
+                    </div>
+                    <div class="alumni-card__body">
+                      <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/94A3B8?text=KR" alt="Kabir Rao avatar" width="40" height="40">
+                      <div class="alumni-card__identity">
+                        <h5 class="alumni-card__name">Kabir Rao</h5>
+                        <p class="alumni-card__designation">Full Stack Developer · Razorpay</p>
+                      </div>
+                    </div>
+                    <div class="alumni-card__footer">
+                      <span class="alumni-card__year">2023</span>
+                      <a id="map-profile-link-103" href="profile.html?id=103" class="btn btn--secondary">View Profile</a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 

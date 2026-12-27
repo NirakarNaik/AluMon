@@ -388,7 +388,56 @@
             </article>
           </div>
         </section>
-        <!-- Stage 10c: My Requests tracker and empty state will be placed here -->
+        <!-- Stage 10c: My Requests Tracker & Empty State -->
+        <section id="my-requests-section" class="requests-tracker" aria-labelledby="my-requests-heading" data-demo="true">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="my-requests-heading" class="section-header__title">My Requests</h2>
+              <p class="section-header__subtitle">Track the status of your mentorship and referral requests.</p>
+            </div>
+            <div class="status-filters" role="group" aria-label="Filter requests by status">
+              <button type="button" id="req-filter-all" class="btn btn--secondary is-active" data-status-filter="all" aria-pressed="true">All</button>
+              <button type="button" id="req-filter-pending" class="btn btn--ghost" data-status-filter="pending" aria-pressed="false">Pending</button>
+              <button type="button" id="req-filter-accepted" class="btn btn--ghost" data-status-filter="accepted" aria-pressed="false">Accepted</button>
+              <button type="button" id="req-filter-declined" class="btn btn--ghost" data-status-filter="declined" aria-pressed="false">Declined</button>
+            </div>
+          </div>
+
+          <div id="requests-list" class="requests-list" data-state="ready" role="list" aria-label="Submitted mentorship and referral requests">
+            <article id="request-item-1" class="request-card" role="listitem" data-request-id="1" data-request-type="mentorship" data-request-status="accepted" data-alumni-id="101">
+              <div class="request-card__info">
+                <h3 class="request-card__title">Interview Preparation — Aarav Sharma</h3>
+                <p class="request-card__meta">Google · Mentorship Request · <time datetime="2026-12-27">27 Dec 2026</time></p>
+              </div>
+              <span class="badge badge--status badge--accepted">Accepted</span>
+            </article>
+
+            <article id="request-item-2" class="request-card" role="listitem" data-request-id="2" data-request-type="mentorship" data-request-status="pending" data-alumni-id="102">
+              <div class="request-card__info">
+                <h3 class="request-card__title">Product Management — Riya Mehta</h3>
+                <p class="request-card__meta">Microsoft · Mentorship Request · <time datetime="2026-12-25">25 Dec 2026</time></p>
+              </div>
+              <span class="badge badge--status badge--pending">Pending</span>
+            </article>
+
+            <article id="request-item-3" class="request-card" role="listitem" data-request-id="3" data-request-type="referral" data-request-status="declined" data-alumni-id="106">
+              <div class="request-card__info">
+                <h3 class="request-card__title">Backend Engineer Intern — Ishita Verma</h3>
+                <p class="request-card__meta">Amazon · Referral Request · <time datetime="2026-12-19">19 Dec 2026</time></p>
+              </div>
+              <span class="badge badge--status badge--declined">Declined</span>
+            </article>
+          </div>
+
+          <div id="requests-empty-state" class="empty-state" data-state="empty" hidden>
+            <span class="empty-state__icon" aria-hidden="true">
+              <i data-lucide="inbox" aria-hidden="true"></i>
+            </span>
+            <h3 class="empty-state__title">No mentorship requests yet</h3>
+            <p class="empty-state__description">Choose a mentor or referral-open alumnus above to send your first request.</p>
+            <a id="requests-browse-mentors-link" href="#mentor-discovery-section" class="btn btn--secondary">Discover Mentors</a>
+          </div>
+        </section>
       </main>
     </div>
   </div>

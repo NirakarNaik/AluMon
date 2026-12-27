@@ -354,7 +354,124 @@
             </a>
           </div>
         </section>
-        <!-- STAGE 3: Featured alumni, recent activity, chart containers, and loading states will be placed here -->
+        <!-- Stage 3a: Featured Alumni Section -->
+        <section id="dashboard-featured-alumni" class="dashboard-section" aria-labelledby="featured-alumni-heading" data-demo="true">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="featured-alumni-heading" class="section-header__title">Featured Alumni</h2>
+              <p class="section-header__subtitle">Highlighted collectible profiles from the demo network.</p>
+            </div>
+            <a id="featured-view-all-link" href="directory.html" class="btn btn--ghost">
+              <span>View All in AlumonDex</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div id="featured-alumni-row" class="alumni-row" data-state="ready" role="list" aria-label="Featured alumni cards">
+            <article id="featured-alumni-105" class="alumni-card alumni-card--compact alumni-card--legendary" role="listitem" data-alumni-id="105" data-rarity="legendary" data-company="NovaStack Labs" data-designation="Founder" data-graduation-year="2017" data-tech-stack="Python,AI,Cloud Architecture" data-city="Singapore" data-country="Singapore" data-mentor-available="true">
+              <div class="alumni-card__header">
+                <span class="badge badge--rarity badge--legendary">Legendary</span>
+                <button type="button" id="featured-fav-btn-105" class="btn btn--icon alumni-card__fav-btn" data-action="toggle-favourite" data-alumni-id="105" aria-pressed="false" aria-label="Add Dev Malhotra to favourites">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="alumni-card__media">
+                <img class="alumni-card__avatar" src="https://placehold.co/160x160/202C42/FACC15?text=DM" alt="Portrait placeholder for Dev Malhotra" width="80" height="80">
+              </div>
+              <div class="alumni-card__body">
+                <h3 class="alumni-card__name">Dev Malhotra</h3>
+                <p class="alumni-card__designation">Founder</p>
+                <p class="alumni-card__company">NovaStack Labs</p>
+                <p class="alumni-card__meta">
+                  <span class="alumni-card__year">Class of 2017</span>
+                  <span class="alumni-card__location">Singapore</span>
+                </p>
+              </div>
+              <div class="alumni-card__footer">
+                <span class="badge badge--availability badge--available">Mentor Open</span>
+                <a id="featured-profile-link-105" href="profile.html?id=105" class="btn btn--secondary alumni-card__cta" aria-label="View profile of Dev Malhotra">View Profile</a>
+              </div>
+            </article>
+
+            <article id="featured-alumni-104" class="alumni-card alumni-card--compact alumni-card--epic" role="listitem" data-alumni-id="104" data-rarity="epic" data-company="NVIDIA" data-designation="AI Engineer" data-graduation-year="2020" data-tech-stack="Python,PyTorch,CUDA" data-city="San Francisco" data-country="USA" data-mentor-available="true">
+              <div class="alumni-card__header">
+                <span class="badge badge--rarity badge--epic">Epic</span>
+                <button type="button" id="featured-fav-btn-104" class="btn btn--icon alumni-card__fav-btn" data-action="toggle-favourite" data-alumni-id="104" aria-pressed="false" aria-label="Add Ananya Das to favourites">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="alumni-card__media">
+                <img class="alumni-card__avatar" src="https://placehold.co/160x160/202C42/8B5CF6?text=AD" alt="Portrait placeholder for Ananya Das" width="80" height="80">
+              </div>
+              <div class="alumni-card__body">
+                <h3 class="alumni-card__name">Ananya Das</h3>
+                <p class="alumni-card__designation">AI Engineer</p>
+                <p class="alumni-card__company">NVIDIA</p>
+                <p class="alumni-card__meta">
+                  <span class="alumni-card__year">Class of 2020</span>
+                  <span class="alumni-card__location">San Francisco</span>
+                </p>
+              </div>
+              <div class="alumni-card__footer">
+                <span class="badge badge--availability badge--available">Mentor Open</span>
+                <a id="featured-profile-link-104" href="profile.html?id=104" class="btn btn--secondary alumni-card__cta" aria-label="View profile of Ananya Das">View Profile</a>
+              </div>
+            </article>
+
+            <article id="featured-alumni-101" class="alumni-card alumni-card--compact alumni-card--rare" role="listitem" data-alumni-id="101" data-rarity="rare" data-company="Google" data-designation="Software Engineer" data-graduation-year="2021" data-tech-stack="Go,Kubernetes,TypeScript" data-city="Bengaluru" data-country="India" data-mentor-available="true">
+              <div class="alumni-card__header">
+                <span class="badge badge--rarity badge--rare">Rare</span>
+                <button type="button" id="featured-fav-btn-101" class="btn btn--icon alumni-card__fav-btn" data-action="toggle-favourite" data-alumni-id="101" aria-pressed="false" aria-label="Add Aarav Sharma to favourites">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="alumni-card__media">
+                <img class="alumni-card__avatar" src="https://placehold.co/160x160/202C42/06B6D4?text=AS" alt="Portrait placeholder for Aarav Sharma" width="80" height="80">
+              </div>
+              <div class="alumni-card__body">
+                <h3 class="alumni-card__name">Aarav Sharma</h3>
+                <p class="alumni-card__designation">Software Engineer</p>
+                <p class="alumni-card__company">Google</p>
+                <p class="alumni-card__meta">
+                  <span class="alumni-card__year">Class of 2021</span>
+                  <span class="alumni-card__location">Bengaluru</span>
+                </p>
+              </div>
+              <div class="alumni-card__footer">
+                <span class="badge badge--availability badge--available">Mentor Open</span>
+                <a id="featured-profile-link-101" href="profile.html?id=101" class="btn btn--secondary alumni-card__cta" aria-label="View profile of Aarav Sharma">View Profile</a>
+              </div>
+            </article>
+
+            <article id="featured-alumni-103" class="alumni-card alumni-card--compact alumni-card--common" role="listitem" data-alumni-id="103" data-rarity="common" data-company="Razorpay" data-designation="Full Stack Developer" data-graduation-year="2023" data-tech-stack="JavaScript,Node.js,PostgreSQL" data-city="Bengaluru" data-country="India" data-mentor-available="false">
+              <div class="alumni-card__header">
+                <span class="badge badge--rarity badge--common">Common</span>
+                <button type="button" id="featured-fav-btn-103" class="btn btn--icon alumni-card__fav-btn" data-action="toggle-favourite" data-alumni-id="103" aria-pressed="false" aria-label="Add Kabir Rao to favourites">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="alumni-card__media">
+                <img class="alumni-card__avatar" src="https://placehold.co/160x160/202C42/94A3B8?text=KR" alt="Portrait placeholder for Kabir Rao" width="80" height="80">
+              </div>
+              <div class="alumni-card__body">
+                <h3 class="alumni-card__name">Kabir Rao</h3>
+                <p class="alumni-card__designation">Full Stack Developer</p>
+                <p class="alumni-card__company">Razorpay</p>
+                <p class="alumni-card__meta">
+                  <span class="alumni-card__year">Class of 2023</span>
+                  <span class="alumni-card__location">Bengaluru</span>
+                </p>
+              </div>
+              <div class="alumni-card__footer">
+                <span class="badge badge--availability badge--unavailable">Mentor Full</span>
+                <a id="featured-profile-link-103" href="profile.html?id=103" class="btn btn--secondary alumni-card__cta" aria-label="View profile of Kabir Rao">View Profile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Stage 3b: Recent activity will be placed here -->
+        <!-- Stage 3c: Analytics chart containers and loading states will be placed here -->
       </main>
     </div>
   </div>

@@ -335,7 +335,20 @@
               <div id="alumni-world-map" class="world-map" role="application" aria-label="WorldQuest alumni world map container for Leaflet.js and OpenStreetMap" data-map-provider="leaflet-osm" data-default-lat="20.5937" data-default-lng="78.9629" data-default-zoom="3">
                 <p class="world-map__placeholder">Interactive alumni map powered by Leaflet.js and OpenStreetMap will render here.</p>
               </div>
-              <!-- Stage 8c: Map loading and empty-result overlays will be placed here -->
+              <!-- Stage 8c: Map Loading & Empty-Result States -->
+              <div id="map-loading-state" class="loading-state loading-state--overlay" data-state="loading" aria-busy="true" aria-live="polite" hidden>
+                <div class="skeleton skeleton--map" aria-hidden="true"></div>
+                <p class="loading-state__label">Loading global alumni locations...</p>
+              </div>
+
+              <div id="map-empty-state" class="empty-state empty-state--overlay" data-state="empty" role="status" aria-live="polite" hidden>
+                <span class="empty-state__icon" aria-hidden="true">
+                  <i data-lucide="map-pin-off" aria-hidden="true"></i>
+                </span>
+                <h3 class="empty-state__title">No map results</h3>
+                <p class="empty-state__description">No alumni locations match your current city search or filters.</p>
+                <button type="button" id="map-empty-reset-btn" class="btn btn--secondary" data-action="clear-map-filters">Reset Filters</button>
+              </div>
             </div>
 
             <!-- Stage 8a: Selected City Information Side Panel -->

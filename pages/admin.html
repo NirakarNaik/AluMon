@@ -181,9 +181,78 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stage 11) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGE 11: Admin upload zone, preview table, import summary, management controls, and dialogs will be placed here -->
+        <!-- Stage 11a: Admin Header & Excel Upload Zone -->
+        <section id="admin-header" class="page-hero admin-header" aria-labelledby="admin-heading" data-demo="true">
+          <div class="admin-header__copy">
+            <h1 id="admin-heading" class="admin-header__title">Trainer Control Centre</h1>
+            <p class="admin-header__subtitle">Import alumni spreadsheets, review data validation, and manage the directory.</p>
+          </div>
+          <div class="admin-header__stats">
+            <div class="mini-stat" data-stat-key="total-alumni">
+              <span class="mini-stat__label">Total Alumni</span>
+              <span id="admin-total-alumni" class="mini-stat__value" data-count-target="total-alumni">2,450</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="upload-section" class="admin-section" aria-labelledby="upload-heading">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="upload-heading" class="section-header__title">Upload Alumni Spreadsheet</h2>
+              <p class="section-header__subtitle">Upload an Excel file (.xlsx or .xls) to batch import alumni records with SheetJS.</p>
+            </div>
+            <button type="button" id="admin-download-template-btn" class="btn btn--secondary" data-action="download-template">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Download Template</span>
+            </button>
+          </div>
+
+          <form id="admin-upload-form" class="upload-form" enctype="multipart/form-data">
+            <div id="admin-dropzone" class="dropzone" data-state="idle">
+              <span class="dropzone__icon" aria-hidden="true">
+                <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+              </span>
+              <p class="dropzone__title">Drag and drop your Excel file here</p>
+              <p class="dropzone__hint">Accepted formats: .xlsx and .xls</p>
+              <label for="admin-upload-input" class="btn btn--secondary dropzone__label">Choose Excel File</label>
+              <input type="file" id="admin-upload-input" name="alumni_file" class="dropzone__input sr-only" accept=".xlsx,.xls">
+              <p id="admin-selected-file" class="dropzone__file" aria-live="polite">No file selected yet.</p>
+            </div>
+
+            <div class="upload-form__actions">
+              <div id="admin-validation-summary" class="validation-summary" data-state="idle" aria-live="polite">
+                <p class="validation-summary__text">Validation summary will appear here once a spreadsheet is selected.</p>
+              </div>
+              <button type="submit" id="admin-upload-submit-btn" class="btn btn--primary" data-dialog-open="admin-upload-result-dialog" aria-haspopup="dialog" aria-controls="admin-upload-result-dialog">
+                <i data-lucide="upload" aria-hidden="true"></i>
+                <span>Upload Alumni Data</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="admin-expected-columns" class="expected-columns" aria-labelledby="expected-columns-heading">
+            <h3 id="expected-columns-heading" class="expected-columns__title">Expected Excel Columns</h3>
+            <ul class="badge-list" aria-label="Required and optional Excel columns">
+              <li class="badge badge--skill">Name</li>
+              <li class="badge badge--skill">Company</li>
+              <li class="badge badge--skill">Designation</li>
+              <li class="badge badge--skill">Graduation Year</li>
+              <li class="badge badge--skill">Tech Stack</li>
+              <li class="badge badge--skill">LinkedIn</li>
+              <li class="badge badge--skill">City</li>
+              <li class="badge badge--skill">Country</li>
+              <li class="badge badge--skill">Latitude</li>
+              <li class="badge badge--skill">Longitude</li>
+              <li class="badge badge--availability badge--busy">Email (optional)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Stage 11b: Upload preview table and import summary will be placed here -->
+        <!-- Stage 11c: Directory management section will be placed here -->
+        <!-- Stage 11d: Admin dialogs will be placed here -->
       </main>
     </div>
   </div>

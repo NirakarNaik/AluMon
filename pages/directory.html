@@ -214,9 +214,26 @@
           </div>
         </section>
 
-        <!-- Stage 4b: Search bar will be placed here -->
-        <!-- Stage 4c: Filters panel will be placed here -->
-        <!-- Stage 4d: Controls row will be placed here -->
+        <!-- Stage 4b: AlumonDex Search Bar -->
+        <section id="dex-search-section" class="dex-search" aria-labelledby="dex-search-heading">
+          <h2 id="dex-search-heading" class="sr-only">Search and filter alumni</h2>
+
+          <form id="dex-filter-form" class="dex-search__form" role="search" action="directory.html" method="get">
+            <div class="dex-search__bar">
+              <label for="dex-search-input" class="sr-only">Search alumni, companies, skills or designations</label>
+              <span class="dex-search__icon" aria-hidden="true">
+                <i data-lucide="search" aria-hidden="true"></i>
+              </span>
+              <input type="search" id="dex-search-input" name="q" class="form-input dex-search__input" placeholder="Search alumni, companies, skills or designations...">
+              <button type="submit" id="dex-search-submit-btn" class="btn btn--primary dex-search__submit">
+                <span>Search</span>
+              </button>
+            </div>
+
+            <!-- Stage 4c: Filters panel will be placed here -->
+            <!-- Stage 4d: Controls row will be placed here -->
+          </form>
+        </section>
         <!-- STAGES 5 & 6: AlumonDex cards, empty/loading states, and profile dialog will be placed here -->
       </main>
     </div>

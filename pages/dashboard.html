@@ -587,7 +587,76 @@
             </article>
           </div>
         </section>
-        <!-- Stage 3c: Analytics chart containers and loading states will be placed here -->
+        <!-- Stage 3c: Analytics Preview (Chart.js Containers) & Loading States -->
+        <section id="dashboard-analytics" class="dashboard-section" aria-labelledby="analytics-heading" data-demo="true">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="analytics-heading" class="section-header__title">Analytics Preview</h2>
+              <p class="section-header__subtitle">Chart containers prepared for future Chart.js visualisations.</p>
+            </div>
+            <span class="badge badge--availability badge--busy">Chart.js Placeholder</span>
+          </div>
+
+          <div class="analytics-grid">
+            <article id="chart-card-graduation-year" class="chart-card" data-chart="alumni-by-year" data-state="idle">
+              <div class="chart-card__header">
+                <h3 class="chart-card__title">Alumni by Graduation Year</h3>
+                <p class="chart-card__subtitle">Distribution of registered alumni across batches.</p>
+              </div>
+              <div class="chart-card__body">
+                <canvas id="chart-alumni-by-year" class="chart-card__canvas" role="img" aria-label="Bar chart placeholder showing alumni count by graduation year">
+                  Chart data for alumni by graduation year will render here with Chart.js.
+                </canvas>
+              </div>
+            </article>
+
+            <article id="chart-card-tech-stacks" class="chart-card" data-chart="popular-tech-stacks" data-state="idle">
+              <div class="chart-card__header">
+                <h3 class="chart-card__title">Popular Tech Stacks</h3>
+                <p class="chart-card__subtitle">Most common skills and frameworks across the network.</p>
+              </div>
+              <div class="chart-card__body">
+                <canvas id="chart-popular-tech-stacks" class="chart-card__canvas" role="img" aria-label="Chart placeholder showing popular tech stacks among alumni">
+                  Chart data for popular tech stacks will render here with Chart.js.
+                </canvas>
+              </div>
+            </article>
+
+            <article id="chart-card-top-companies" class="chart-card" data-chart="top-companies" data-state="idle">
+              <div class="chart-card__header">
+                <h3 class="chart-card__title">Top Companies</h3>
+                <p class="chart-card__subtitle">Leading organisations employing college alumni.</p>
+              </div>
+              <div class="chart-card__body">
+                <canvas id="chart-top-companies" class="chart-card__canvas" role="img" aria-label="Chart placeholder showing top companies employing alumni">
+                  Chart data for top companies will render here with Chart.js.
+                </canvas>
+              </div>
+            </article>
+          </div>
+
+          <!-- Analytics Loading State Placeholder -->
+          <div id="dashboard-analytics-loading" class="loading-state" data-state="loading" aria-busy="true" aria-live="polite" hidden>
+            <p class="sr-only">Loading dashboard analytics...</p>
+            <div class="analytics-grid">
+              <div class="chart-card chart-card--skeleton" aria-hidden="true">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--text"></div>
+                <div class="skeleton skeleton--chart"></div>
+              </div>
+              <div class="chart-card chart-card--skeleton" aria-hidden="true">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--text"></div>
+                <div class="skeleton skeleton--chart"></div>
+              </div>
+              <div class="chart-card chart-card--skeleton" aria-hidden="true">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--text"></div>
+                <div class="skeleton skeleton--chart"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlumonDex — discover alumni as collectible trading cards with rarity tiers, filters, and detailed profiles.">
+  <meta name="theme-color" content="#0B1020">
+  <title>AlumonDex | ALUMON — Gotta Connect 'Em All!</title>
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Stylesheet placeholders (CSS implementation in a later phase) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- External library placeholder: Lucide Icons -->
+</head>
+<body class="app-body" data-page="directory">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Application navigation">
+      <div class="sidebar__brand">
+        <a href="../index.html" class="brand-logo" aria-label="ALUMON Home">
+          <svg class="brand-logo__mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.5"></circle>
+            <path d="M2 16H11M21 16H30" stroke="currentColor" stroke-width="2.5"></path>
+            <circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="2.5"></circle>
+          </svg>
+          <span class="brand-logo__text-group">
+            <span class="brand-logo__name">ALUMON</span>
+            <span class="brand-logo__tagline">Gotta Connect 'Em All!</span>
+          </span>
+        </a>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar__nav" aria-label="Primary">
+        <div class="sidebar__section">
+          <p class="sidebar__section-label" id="nav-label-overview">Overview</p>
+          <ul class="sidebar__list" aria-labelledby="nav-label-overview" data-nav-section="overview">
+            <li class="sidebar__item">
+              <a id="nav-dashboard" href="dashboard.html" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="layout-dashboard" aria-hidden="true"></i>
+                <span class="sidebar__label">Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <p class="sidebar__section-label" id="nav-label-discover">Discover</p>
+          <ul class="sidebar__list" aria-labelledby="nav-label-discover" data-nav-section="discover">
+            <li class="sidebar__item">
+              <a id="nav-directory" href="directory.html" class="sidebar__link is-active" aria-current="page">
+                <i class="sidebar__icon" data-lucide="layers" aria-hidden="true"></i>
+                <span class="sidebar__label">AlumonDex</span>
+              </a>
+            </li>
+            <li class="sidebar__item">
+              <a id="nav-map" href="map.html" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="globe" aria-hidden="true"></i>
+                <span class="sidebar__label">WorldQuest</span>
+              </a>
+            </li>
+            <li class="sidebar__item">
+              <a id="nav-mentorship" href="mentorship.html" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="graduation-cap" aria-hidden="true"></i>
+                <span class="sidebar__label">Mentorship</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <p class="sidebar__section-label" id="nav-label-collection">Your Collection</p>
+          <ul class="sidebar__list" aria-labelledby="nav-label-collection" data-nav-section="collection">
+            <li class="sidebar__item">
+              <a id="nav-favourites" href="directory.html#favourites-section" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="bookmark" aria-hidden="true"></i>
+                <span class="sidebar__label">Favourites</span>
+              </a>
+            </li>
+            <li class="sidebar__item">
+              <a id="nav-requests" href="mentorship.html#my-requests-section" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="inbox" aria-hidden="true"></i>
+                <span class="sidebar__label">My Requests</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <p class="sidebar__section-label" id="nav-label-admin">Administration</p>
+          <ul class="sidebar__list" aria-labelledby="nav-label-admin" data-nav-section="administration">
+            <li class="sidebar__item">
+              <a id="nav-upload" href="admin.html#upload-section" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="upload" aria-hidden="true"></i>
+                <span class="sidebar__label">Upload Alumni</span>
+              </a>
+            </li>
+            <li class="sidebar__item">
+              <a id="nav-manage" href="admin.html#manage-directory-section" class="sidebar__link">
+                <i class="sidebar__icon" data-lucide="database" aria-hidden="true"></i>
+                <span class="sidebar__label">Manage Directory</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="sidebar__controls">
+          <button type="button" id="sidebar-settings-btn" class="sidebar__action-btn btn btn--ghost" data-dialog-open="settings-dialog" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <i class="sidebar__icon" data-lucide="settings" aria-hidden="true"></i>
+            <span class="sidebar__label">Settings</span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="sidebar__action-btn btn btn--ghost" data-theme-toggle aria-pressed="true" aria-label="Toggle dark mode">
+            <i class="sidebar__icon" data-lucide="moon" aria-hidden="true"></i>
+            <span class="sidebar__label">Dark Mode</span>
+          </button>
+        </div>
+
+        <a id="sidebar-user-profile" href="profile.html" class="sidebar__profile">
+          <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/F8FAFC?text=TN" alt="Trainer avatar" width="36" height="36">
+          <span class="sidebar__profile-info">
+            <span class="sidebar__profile-name">Rohan Kulkarni</span>
+            <span class="sidebar__profile-role">Student Trainer</span>
+          </span>
+        </a>
+
+        <div class="sidebar__college">
+          <i class="sidebar__icon" data-lucide="building-2" aria-hidden="true"></i>
+          <span class="sidebar__college-name">Demo Institute of Technology</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div id="main-wrapper" class="app-main-wrapper">
+      <!-- Top Header -->
+      <header id="top-header" class="top-header">
+        <div class="top-header__left">
+          <button type="button" id="mobile-menu-open-btn" class="btn btn--icon top-header__menu-btn" data-dialog-open="mobile-nav-dialog" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="mobile-nav-dialog" aria-expanded="false">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+
+          <div class="top-header__heading-group">
+            <nav id="breadcrumb-nav" class="breadcrumb" aria-label="Breadcrumb">
+              <ol class="breadcrumb__list">
+                <li class="breadcrumb__item"><a href="dashboard.html" class="breadcrumb__link">Dashboard</a></li>
+                <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">AlumonDex</span></li>
+              </ol>
+            </nav>
+            <span id="top-header-title" class="top-header__title">AlumonDex</span>
+          </div>
+        </div>
+
+        <div class="top-header__right">
+          <button type="button" id="global-search-btn" class="btn btn--secondary top-header__search-btn" data-dialog-open="global-search-dialog" aria-label="Open global search" aria-haspopup="dialog" aria-controls="global-search-dialog">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <span class="top-header__search-label">Search ALUMON...</span>
+          </button>
+
+          <button type="button" id="notifications-btn" class="btn btn--icon top-header__notifications-btn" data-dialog-open="notifications-dialog" aria-label="View notifications" aria-haspopup="dialog" aria-controls="notifications-dialog">
+            <i data-lucide="bell" aria-hidden="true"></i>
+            <span id="notifications-count" class="badge badge--notification" data-count-target="notifications">3</span>
+          </button>
+
+          <a id="header-user-profile" href="profile.html" class="user-menu" aria-label="View trainer profile">
+            <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/F8FAFC?text=TN" alt="Rohan Kulkarni avatar" width="36" height="36">
+            <span class="user-menu__info">
+              <span class="user-menu__name">Rohan Kulkarni</span>
+              <span class="user-menu__role">Student · Lv. 12</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content Container (populated in Stages 4, 5 & 6) -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- STAGES 4, 5 & 6: AlumonDex search, cards, and profile dialog will be placed here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer Placeholder -->
+  <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">
+    <div class="dialog__header">
+      <h2 id="mobile-nav-title" class="dialog__title">ALUMON Menu</h2>
+      <button type="button" id="mobile-menu-close-btn" class="btn btn--icon" data-dialog-close="mobile-nav-dialog" aria-label="Close navigation menu">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav__section">
+        <p class="mobile-nav__section-label">Overview</p>
+        <ul class="mobile-nav__list">
+          <li><a id="mobile-nav-dashboard" href="dashboard.html" class="mobile-nav__link"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav__section">
+        <p class="mobile-nav__section-label">Discover</p>
+        <ul class="mobile-nav__list">
+          <li><a id="mobile-nav-directory" href="directory.html" class="mobile-nav__link is-active" aria-current="page"><i data-lucide="layers" aria-hidden="true"></i><span>AlumonDex</span></a></li>
+          <li><a id="mobile-nav-map" href="map.html" class="mobile-nav__link"><i data-lucide="globe" aria-hidden="true"></i><span>WorldQuest</span></a></li>
+          <li><a id="mobile-nav-mentorship" href="mentorship.html" class="mobile-nav__link"><i data-lucide="graduation-cap" aria-hidden="true"></i><span>Mentorship</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav__section">
+        <p class="mobile-nav__section-label">Your Collection</p>
+        <ul class="mobile-nav__list">
+          <li><a id="mobile-nav-favourites" href="directory.html#favourites-section" class="mobile-nav__link"><i data-lucide="bookmark" aria-hidden="true"></i><span>Favourites</span></a></li>
+          <li><a id="mobile-nav-requests" href="mentorship.html#my-requests-section" class="mobile-nav__link"><i data-lucide="inbox" aria-hidden="true"></i><span>My Requests</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav__section">
+        <p class="mobile-nav__section-label">Administration</p>
+        <ul class="mobile-nav__list">
+          <li><a id="mobile-nav-upload" href="admin.html#upload-section" class="mobile-nav__link"><i data-lucide="upload" aria-hidden="true"></i><span>Upload Alumni</span></a></li>
+          <li><a id="mobile-nav-manage" href="admin.html#manage-directory-section" class="mobile-nav__link"><i data-lucide="database" aria-hidden="true"></i><span>Manage Directory</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav__footer">
+        <button type="button" id="mobile-settings-btn" class="btn btn--ghost" data-dialog-open="settings-dialog" aria-haspopup="dialog" aria-controls="settings-dialog">
+          <i data-lucide="settings" aria-hidden="true"></i>
+          <span>Settings</span>
+        </button>
+        <button type="button" id="mobile-theme-toggle-btn" class="btn btn--ghost" data-theme-toggle aria-pressed="true" aria-label="Toggle dark mode">
+          <i data-lucide="moon" aria-hidden="true"></i>
+          <span>Dark Mode</span>
+        </button>
+      </div>
+    </nav>
+  </dialog>
+
+  <!-- Shared Dialog: Global Search -->
+  <dialog id="global-search-dialog" class="dialog dialog--search" aria-labelledby="global-search-title">
+    <div class="dialog__header">
+      <h2 id="global-search-title" class="dialog__title">Quick Search</h2>
+      <button type="button" id="global-search-close-btn" class="btn btn--icon" data-dialog-close="global-search-dialog" aria-label="Close global search">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="global-search-form" class="search-form" role="search" action="directory.html" method="get">
+        <label for="global-search-input" class="sr-only">Search alumni, companies, skills or cities</label>
+        <input type="search" id="global-search-input" name="q" class="form-input" placeholder="Search alumni, companies, skills or cities...">
+        <button type="submit" id="global-search-submit-btn" class="btn btn--primary">Search</button>
+      </form>
+      <div id="global-search-results" class="search-results" data-state="idle" aria-live="polite">
+        <p class="search-results__hint">Start typing to search across AlumonDex, WorldQuest, and MentorGym.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shared Dialog: Notifications -->
+  <dialog id="notifications-dialog" class="dialog dialog--notifications" aria-labelledby="notifications-title">
+    <div class="dialog__header">
+      <h2 id="notifications-title" class="dialog__title">Notifications</h2>
+      <button type="button" id="notifications-close-btn" class="btn btn--icon" data-dialog-close="notifications-dialog" aria-label="Close notifications">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <ul id="notifications-list" class="notification-list" data-state="ready">
+        <li class="notification-list__item">
+          <p class="notification-list__text">Demo notification placeholder — no live alerts yet.</p>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Shared Dialog: Settings -->
+  <dialog id="settings-dialog" class="dialog dialog--settings" aria-labelledby="settings-title">
+    <div class="dialog__header">
+      <h2 id="settings-title" class="dialog__title">Settings</h2>
+      <button type="button" id="settings-close-btn" class="btn btn--icon" data-dialog-close="settings-dialog" aria-label="Close settings">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="settings-form" class="form">
+        <div class="form-group">
+          <label for="settings-college-input" class="form-label">College Identity</label>
+          <input type="text" id="settings-college-input" name="college" class="form-input" value="Demo Institute of Technology">
+        </div>
+        <div class="form-group">
+          <label for="settings-theme-select" class="form-label">Appearance</label>
+          <select id="settings-theme-select" name="theme" class="form-select">
+            <option value="dark" selected>Dark Mode (Default)</option>
+            <option value="light">Light Mode</option>
+          </select>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="settings-cancel-btn" class="btn btn--ghost" data-dialog-close="settings-dialog">Cancel</button>
+          <button type="submit" id="settings-save-btn" class="btn btn--primary">Save Preferences</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Script placeholders (JavaScript implementation in a later phase) -->
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/alumni.js" defer></script>
+  <script src="../js/search.js" defer></script>
+</body>
+</html>

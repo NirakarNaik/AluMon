@@ -450,6 +450,50 @@
     </div>
   </dialog>
 
+  <!-- Stage 10b: Referral Request Dialog -->
+  <dialog id="referral-request-dialog" class="dialog dialog--form" aria-labelledby="referral-request-dialog-title">
+    <div class="dialog__header">
+      <h2 id="referral-request-dialog-title" class="dialog__title">Request Referral</h2>
+      <button type="button" id="referral-request-close-btn" class="btn btn--icon" data-dialog-close="referral-request-dialog" aria-label="Close referral request dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="referral-request-form" class="form" data-request-type="referral">
+        <div class="form-group">
+          <label for="referral-request-selected" class="form-label">Selected Alumni</label>
+          <select id="referral-request-selected" name="alumni_id" class="form-select" required>
+            <option value="">Choose an alumnus</option>
+            <option value="106">Ishita Verma — Senior Backend Engineer, Amazon</option>
+            <option value="103">Kabir Rao — Full Stack Developer, Razorpay</option>
+            <option value="101">Aarav Sharma — Software Engineer, Google</option>
+            <option value="102">Riya Mehta — Product Manager, Microsoft</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="referral-request-student" class="form-label">Student Name</label>
+          <input type="text" id="referral-request-student" name="student_name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="referral-request-role" class="form-label">Target Role or Job Link</label>
+          <input type="text" id="referral-request-role" name="role_url" class="form-input" placeholder="e.g. Backend Engineer Intern" required>
+        </div>
+        <div class="form-group">
+          <label for="referral-request-resume" class="form-label">Resume URL</label>
+          <input type="url" id="referral-request-resume" name="resume_url" class="form-input" placeholder="https://example.com/resume">
+        </div>
+        <div class="form-group">
+          <label for="referral-request-message" class="form-label">Message</label>
+          <textarea id="referral-request-message" name="message" class="form-textarea" rows="4" placeholder="Briefly explain why you are a strong match for this role." required></textarea>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="referral-request-cancel-btn" class="btn btn--ghost" data-dialog-close="referral-request-dialog">Cancel</button>
+          <button type="submit" id="referral-request-submit-btn" class="btn btn--primary">Submit Referral Request</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <!-- Mobile Navigation Drawer Placeholder -->
   <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">
     <div class="dialog__header">

@@ -334,7 +334,30 @@
                 </div>
               </div>
             </details>
-            <!-- Stage 4d: Controls row will be placed here -->
+            <!-- Stage 4d: Controls Row -->
+            <div id="dex-controls-row" class="filter-controls">
+              <div class="filter-controls__left">
+                <span id="dex-active-filter-count" class="badge badge--skill" data-count-target="active-filters" aria-live="polite">0 filters active</span>
+                <button type="reset" id="dex-clear-filters-btn" class="btn btn--ghost" data-action="clear-filters">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  <span>Clear Filters</span>
+                </button>
+              </div>
+
+              <div class="filter-controls__right">
+                <div class="form-group form-group--inline">
+                  <label for="dex-sort-select" class="form-label">Sort by</label>
+                  <select id="dex-sort-select" name="sort" class="form-select" data-action="sort-alumni">
+                    <option value="featured" selected>Featured</option>
+                    <option value="rarity-desc">Rarity: Legendary to Common</option>
+                    <option value="name-asc">Name: A to Z</option>
+                    <option value="year-desc">Graduation Year: Newest</option>
+                    <option value="year-asc">Graduation Year: Oldest</option>
+                    <option value="company-asc">Company: A to Z</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </form>
         </section>
         <!-- STAGES 5 & 6: AlumonDex cards, empty/loading states, and profile dialog will be placed here -->

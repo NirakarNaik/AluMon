@@ -210,9 +210,51 @@
           </div>
         </section>
 
-        <!-- Stage 7b: Map container and controls will be placed here -->
-        <!-- Stage 7c: Filters and rarity legend will be placed here -->
-        <!-- STAGE 8: City info panel, Explore Hotspots, and empty/loading states will be placed here -->
+        <!-- Stage 7b: Full-Width Map Workspace & Container -->
+        <section id="worldquest-workspace" class="map-workspace" aria-labelledby="worldquest-map-heading">
+          <h2 id="worldquest-map-heading" class="sr-only">Interactive global alumni map</h2>
+
+          <div class="map-toolbar" role="region" aria-label="Map view and zoom controls">
+            <div class="view-toggle" role="group" aria-label="Map display mode">
+              <button type="button" id="map-view-map-btn" class="btn btn--secondary view-toggle__btn is-active" data-view="map" aria-pressed="true">
+                <i data-lucide="map" aria-hidden="true"></i>
+                <span>Map View</span>
+              </button>
+              <button type="button" id="map-view-list-btn" class="btn btn--ghost view-toggle__btn" data-view="list" aria-pressed="false">
+                <i data-lucide="list" aria-hidden="true"></i>
+                <span>List View</span>
+              </button>
+            </div>
+
+            <div class="map-controls" role="group" aria-label="Map zoom and reset controls">
+              <button type="button" id="map-zoom-in-btn" class="btn btn--icon" data-action="zoom-in" aria-label="Zoom in map">
+                <i data-lucide="plus" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="map-zoom-out-btn" class="btn btn--icon" data-action="zoom-out" aria-label="Zoom out map">
+                <i data-lucide="minus" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="map-reset-btn" class="btn btn--secondary" data-action="reset-map">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Reset Map</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage 7c: Filters and rarity legend will be placed here -->
+
+          <div class="map-layout">
+            <div class="map-stage" data-state="idle">
+              <div id="alumni-world-map" class="world-map" role="application" aria-label="WorldQuest alumni world map container for Leaflet.js and OpenStreetMap" data-map-provider="leaflet-osm" data-default-lat="20.5937" data-default-lng="78.9629" data-default-zoom="3">
+                <p class="world-map__placeholder">Interactive alumni map powered by Leaflet.js and OpenStreetMap will render here.</p>
+              </div>
+              <!-- Stage 8c: Map loading and empty-result overlays will be placed here -->
+            </div>
+
+            <!-- Stage 8a: Selected city information side panel will be placed here -->
+          </div>
+        </section>
+
+        <!-- Stage 8b: Explore Hotspots section will be placed here -->
       </main>
     </div>
   </div>

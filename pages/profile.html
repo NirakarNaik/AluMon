@@ -313,10 +313,110 @@
           </section>
         </article>
 
-        <!-- Stage 6d: Profile request and confirmation dialogs will be placed here -->
       </main>
     </div>
   </div>
+
+  <!-- Stage 6d: Profile Request & Confirmation Dialogs -->
+  <dialog id="profile-mentorship-dialog" class="dialog dialog--form" aria-labelledby="profile-mentorship-dialog-title">
+    <div class="dialog__header">
+      <h2 id="profile-mentorship-dialog-title" class="dialog__title">Request Mentorship</h2>
+      <button type="button" id="profile-mentorship-dialog-close" class="btn btn--icon" data-dialog-close="profile-mentorship-dialog" aria-label="Close mentorship request dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="profile-mentorship-form" class="form" data-request-type="mentorship">
+        <div class="form-group">
+          <label for="profile-mentor-selected" class="form-label">Selected Mentor</label>
+          <input type="text" id="profile-mentor-selected" name="mentor" class="form-input" value="Dev Malhotra — NovaStack Labs" readonly>
+        </div>
+        <div class="form-group">
+          <label for="profile-mentor-student" class="form-label">Your Name</label>
+          <input type="text" id="profile-mentor-student" name="student_name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-mentor-purpose" class="form-label">Request Purpose</label>
+          <select id="profile-mentor-purpose" name="purpose" class="form-select" required>
+            <option value="">Select a topic</option>
+            <option value="career-guidance">Career Guidance</option>
+            <option value="entrepreneurship">Entrepreneurship</option>
+            <option value="interview-prep">Interview Preparation</option>
+            <option value="system-design">System Design</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profile-mentor-channel" class="form-label">Preferred Communication Method</label>
+          <select id="profile-mentor-channel" name="communication" class="form-select" required>
+            <option value="email">Email</option>
+            <option value="linkedin">LinkedIn Message</option>
+            <option value="video-call">Short Video Call</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profile-mentor-message" class="form-label">Message</label>
+          <textarea id="profile-mentor-message" name="message" class="form-textarea" rows="4" placeholder="Briefly introduce yourself and share what you would like to discuss." required></textarea>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="profile-mentorship-cancel-btn" class="btn btn--ghost" data-dialog-close="profile-mentorship-dialog">Cancel</button>
+          <button type="submit" id="profile-mentorship-submit-btn" class="btn btn--primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="profile-referral-dialog" class="dialog dialog--form" aria-labelledby="profile-referral-dialog-title">
+    <div class="dialog__header">
+      <h2 id="profile-referral-dialog-title" class="dialog__title">Request Referral</h2>
+      <button type="button" id="profile-referral-dialog-close" class="btn btn--icon" data-dialog-close="profile-referral-dialog" aria-label="Close referral request dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="profile-referral-form" class="form" data-request-type="referral">
+        <div class="form-group">
+          <label for="profile-referral-alumni" class="form-label">Selected Alumni</label>
+          <input type="text" id="profile-referral-alumni" name="alumni" class="form-input" value="Dev Malhotra — NovaStack Labs" readonly>
+        </div>
+        <div class="form-group">
+          <label for="profile-referral-student" class="form-label">Your Name</label>
+          <input type="text" id="profile-referral-student" name="student_name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-referral-role" class="form-label">Target Role or Job Link</label>
+          <input type="text" id="profile-referral-role" name="role_url" class="form-input" placeholder="e.g. Software Engineer Intern" required>
+        </div>
+        <div class="form-group">
+          <label for="profile-referral-resume" class="form-label">Resume / Portfolio URL</label>
+          <input type="url" id="profile-referral-resume" name="resume_url" class="form-input" placeholder="https://example.com/resume">
+        </div>
+        <div class="form-group">
+          <label for="profile-referral-note" class="form-label">Short Note</label>
+          <textarea id="profile-referral-note" name="message" class="form-textarea" rows="4" placeholder="Share why you are a strong fit for this opportunity." required></textarea>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="profile-referral-cancel-btn" class="btn btn--ghost" data-dialog-close="profile-referral-dialog">Cancel</button>
+          <button type="submit" id="profile-referral-submit-btn" class="btn btn--primary">Submit Referral Request</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="profile-confirmation-dialog" class="dialog dialog--confirm" aria-labelledby="profile-confirm-title">
+    <div class="dialog__header">
+      <h2 id="profile-confirm-title" class="dialog__title">Confirm Action</h2>
+      <button type="button" id="profile-confirm-close-btn" class="btn btn--icon" data-dialog-close="profile-confirmation-dialog" aria-label="Close confirmation dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <p id="profile-confirm-message" class="dialog__text">Placeholder confirmation message for profile actions.</p>
+      <div class="dialog__actions">
+        <button type="button" id="profile-confirm-cancel-btn" class="btn btn--ghost" data-dialog-close="profile-confirmation-dialog">Cancel</button>
+        <button type="button" id="profile-confirm-accept-btn" class="btn btn--primary" data-action="confirm">Confirm</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Mobile Navigation Drawer Placeholder -->
   <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">

@@ -180,9 +180,44 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stages 4, 5 & 6) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGES 4, 5 & 6: AlumonDex search, cards, and profile dialog will be placed here -->
+        <!-- Stage 4a: AlumonDex Header -->
+        <section id="dex-header" class="page-hero dex-header" aria-labelledby="dex-heading" data-demo="true">
+          <div class="dex-header__copy">
+            <h1 id="dex-heading" class="dex-header__title">ALUMONDEX</h1>
+            <p class="dex-header__subtitle">Discover the legends behind your college network.</p>
+          </div>
+
+          <div class="dex-header__meta">
+            <div class="dex-header__stats" aria-label="Directory summary counts">
+              <div class="mini-stat" data-stat-key="registered-alumni">
+                <span class="mini-stat__label">Registered Alumni</span>
+                <span id="dex-total-count" class="mini-stat__value" data-count-target="total-alumni">2,450</span>
+              </div>
+              <div class="mini-stat" data-stat-key="featured-alumni">
+                <span class="mini-stat__label">Featured Alumni</span>
+                <span id="dex-featured-count" class="mini-stat__value" data-count-target="featured-alumni">48</span>
+              </div>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Directory layout view">
+              <button type="button" id="dex-view-grid-btn" class="btn btn--secondary view-toggle__btn is-active" data-view="grid" aria-pressed="true" aria-label="Grid view">
+                <i data-lucide="layout-grid" aria-hidden="true"></i>
+                <span>Grid</span>
+              </button>
+              <button type="button" id="dex-view-list-btn" class="btn btn--ghost view-toggle__btn" data-view="list" aria-pressed="false" aria-label="List view">
+                <i data-lucide="list" aria-hidden="true"></i>
+                <span>List</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 4b: Search bar will be placed here -->
+        <!-- Stage 4c: Filters panel will be placed here -->
+        <!-- Stage 4d: Controls row will be placed here -->
+        <!-- STAGES 5 & 6: AlumonDex cards, empty/loading states, and profile dialog will be placed here -->
       </main>
     </div>
   </div>

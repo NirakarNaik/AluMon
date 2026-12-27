@@ -181,9 +181,38 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stages 7 & 8) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGES 7 & 8: WorldQuest map, controls, legend, city panel, and hotspots will be placed here -->
+        <!-- Stage 7a: WorldQuest Header & Stats -->
+        <section id="worldquest-header" class="page-hero map-header" aria-labelledby="worldquest-heading" data-demo="true">
+          <div class="map-header__copy">
+            <h1 id="worldquest-heading" class="map-header__title">WORLDQUEST</h1>
+            <p class="map-header__subtitle">Your network has no boundaries.</p>
+          </div>
+
+          <div class="map-header__stats" aria-label="Global alumni mapping summary">
+            <div class="mini-stat" data-stat-key="mapped-alumni">
+              <span class="mini-stat__label">Alumni Mapped</span>
+              <span id="map-total-alumni" class="mini-stat__value" data-count-target="mapped-alumni">2,180</span>
+            </div>
+            <div class="mini-stat" data-stat-key="cities">
+              <span class="mini-stat__label">Cities</span>
+              <span id="map-total-cities" class="mini-stat__value" data-count-target="cities">68</span>
+            </div>
+            <div class="mini-stat" data-stat-key="countries">
+              <span class="mini-stat__label">Countries</span>
+              <span id="map-total-countries" class="mini-stat__value" data-count-target="countries">32</span>
+            </div>
+            <div class="mini-stat" data-stat-key="top-city">
+              <span class="mini-stat__label">Most Populated City</span>
+              <span id="map-top-city" class="mini-stat__value">Bengaluru</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 7b: Map container and controls will be placed here -->
+        <!-- Stage 7c: Filters and rarity legend will be placed here -->
+        <!-- STAGE 8: City info panel, Explore Hotspots, and empty/loading states will be placed here -->
       </main>
     </div>
   </div>

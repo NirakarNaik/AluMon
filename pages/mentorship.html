@@ -223,7 +223,114 @@
             <button type="button" id="cat-interview-btn" class="btn btn--ghost category-chip" data-category="interview-preparation" aria-pressed="false">Interview Preparation</button>
           </div>
         </section>
-        <!-- Stage 9c: Mentor discovery cards will be placed here -->
+        <!-- Stage 9c: Mentor Discovery Cards -->
+        <section id="mentor-discovery-section" class="mentor-discovery" aria-labelledby="mentor-discovery-heading" data-demo="true">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="mentor-discovery-heading" class="section-header__title">Discover Mentors</h2>
+              <p class="section-header__subtitle">Connect with fictional demo alumni ready to guide your career journey.</p>
+            </div>
+            <span class="badge badge--availability badge--available">Demo Data</span>
+          </div>
+
+          <div id="mentor-cards-grid" class="mentor-grid" data-state="ready" role="list" aria-label="Available alumni mentors">
+            <article id="mentor-card-101" class="mentor-card" role="listitem" data-alumni-id="101" data-rarity="rare" data-company="Google" data-graduation-year="2021" data-experience-years="5" data-expertise="Software Engineering,Interview Preparation" data-mentor-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/06B6D4?text=AS" alt="Portrait placeholder for Aarav Sharma" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Aarav Sharma</h3>
+                  <p class="mentor-card__role">Software Engineer · Google</p>
+                  <p class="mentor-card__meta">5 yrs experience · Class of 2021</p>
+                </div>
+                <span class="badge badge--availability badge--available">Available</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Aarav Sharma areas of expertise">
+                <li class="badge badge--skill">Software Engineering</li>
+                <li class="badge badge--skill">Interview Preparation</li>
+                <li class="badge badge--skill">Go</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="mentor-linkedin-101" href="https://www.linkedin.com/in/aarav-sharma-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="mentor-request-btn-101" class="btn btn--primary" data-action="request-mentorship" data-alumni-id="101" data-dialog-open="mentor-request-dialog" aria-haspopup="dialog" aria-controls="mentor-request-dialog">Request Mentorship</button>
+              </div>
+            </article>
+
+            <article id="mentor-card-102" class="mentor-card" role="listitem" data-alumni-id="102" data-rarity="rare" data-company="Microsoft" data-graduation-year="2019" data-experience-years="7" data-expertise="Product Management,Career Guidance" data-mentor-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/06B6D4?text=RM" alt="Portrait placeholder for Riya Mehta" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Riya Mehta</h3>
+                  <p class="mentor-card__role">Product Manager · Microsoft</p>
+                  <p class="mentor-card__meta">7 yrs experience · Class of 2019</p>
+                </div>
+                <span class="badge badge--availability badge--available">Available</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Riya Mehta areas of expertise">
+                <li class="badge badge--skill">Product Management</li>
+                <li class="badge badge--skill">Career Guidance</li>
+                <li class="badge badge--skill">Product Strategy</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="mentor-linkedin-102" href="https://www.linkedin.com/in/riya-mehta-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="mentor-request-btn-102" class="btn btn--primary" data-action="request-mentorship" data-alumni-id="102" data-dialog-open="mentor-request-dialog" aria-haspopup="dialog" aria-controls="mentor-request-dialog">Request Mentorship</button>
+              </div>
+            </article>
+
+            <article id="mentor-card-104" class="mentor-card" role="listitem" data-alumni-id="104" data-rarity="epic" data-company="NVIDIA" data-graduation-year="2020" data-experience-years="6" data-expertise="Artificial Intelligence,Interview Preparation" data-mentor-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/8B5CF6?text=AD" alt="Portrait placeholder for Ananya Das" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Ananya Das</h3>
+                  <p class="mentor-card__role">AI Engineer · NVIDIA</p>
+                  <p class="mentor-card__meta">6 yrs experience · Class of 2020</p>
+                </div>
+                <span class="badge badge--availability badge--busy">Limited Slots</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Ananya Das areas of expertise">
+                <li class="badge badge--skill">Artificial Intelligence</li>
+                <li class="badge badge--skill">PyTorch</li>
+                <li class="badge badge--skill">Interview Preparation</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="mentor-linkedin-104" href="https://www.linkedin.com/in/ananya-das-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="mentor-request-btn-104" class="btn btn--primary" data-action="request-mentorship" data-alumni-id="104" data-dialog-open="mentor-request-dialog" aria-haspopup="dialog" aria-controls="mentor-request-dialog">Request Mentorship</button>
+              </div>
+            </article>
+
+            <article id="mentor-card-105" class="mentor-card" role="listitem" data-alumni-id="105" data-rarity="legendary" data-company="NovaStack Labs" data-graduation-year="2017" data-experience-years="9" data-expertise="Entrepreneurship,Software Engineering,Career Guidance" data-mentor-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/FACC15?text=DM" alt="Portrait placeholder for Dev Malhotra" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Dev Malhotra</h3>
+                  <p class="mentor-card__role">Founder · NovaStack Labs</p>
+                  <p class="mentor-card__meta">9 yrs experience · Class of 2017</p>
+                </div>
+                <span class="badge badge--availability badge--available">Available</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Dev Malhotra areas of expertise">
+                <li class="badge badge--skill">Entrepreneurship</li>
+                <li class="badge badge--skill">Career Guidance</li>
+                <li class="badge badge--skill">Cloud Architecture</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="mentor-linkedin-105" href="https://www.linkedin.com/in/dev-malhotra-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="mentor-request-btn-105" class="btn btn--primary" data-action="request-mentorship" data-alumni-id="105" data-dialog-open="mentor-request-dialog" aria-haspopup="dialog" aria-controls="mentor-request-dialog">Request Mentorship</button>
+              </div>
+            </article>
+          </div>
+        </section>
         <!-- Stage 9d: Referral discovery section will be placed here -->
         <!-- STAGE 10: My Requests tracker, request dialogs, and empty state will be placed here -->
       </main>

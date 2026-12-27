@@ -181,9 +181,74 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stage 6) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGE 6: Standalone alumni profile content will be placed here -->
+        <!-- Stage 6b: Profile Hero & About -->
+        <div class="profile-page-nav">
+          <a id="profile-back-link" href="directory.html" class="btn btn--ghost">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Back to AlumonDex</span>
+          </a>
+        </div>
+
+        <article id="alumni-profile-view" class="profile-detail profile-detail--page" data-alumni-id="105" data-rarity="legendary" data-company="NovaStack Labs" data-designation="Founder" data-graduation-year="2017" data-tech-stack="Python,AI,Cloud Architecture" data-city="Singapore" data-country="Singapore" data-mentor-available="true" data-demo="true">
+          <header class="profile-detail__hero">
+            <div class="profile-detail__portrait-wrap">
+              <img id="profile-avatar" class="profile-detail__portrait" src="https://placehold.co/320x320/202C42/FACC15?text=DM" alt="Large portrait placeholder for Dev Malhotra" width="160" height="160">
+            </div>
+
+            <div class="profile-detail__identity">
+              <div class="profile-detail__badges">
+                <span id="profile-rarity-badge" class="badge badge--rarity badge--legendary" data-rarity="legendary">Legendary</span>
+                <span id="profile-availability-badge" class="badge badge--availability badge--available">Mentor Open</span>
+                <span class="badge badge--skill">Demo Profile</span>
+              </div>
+
+              <h1 id="profile-name" class="profile-detail__name">Dev Malhotra</h1>
+              <p id="profile-designation" class="profile-detail__designation">Founder</p>
+              <p id="profile-company" class="profile-detail__company">NovaStack Labs</p>
+
+              <div class="profile-detail__meta">
+                <span id="profile-year" class="profile-detail__meta-item">
+                  <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                  <span>Class of 2017</span>
+                </span>
+                <span id="profile-location" class="profile-detail__meta-item">
+                  <i data-lucide="map-pin" aria-hidden="true"></i>
+                  <span>Singapore</span>
+                </span>
+              </div>
+
+              <div class="profile-detail__actions">
+                <button type="button" id="profile-mentorship-btn" class="btn btn--primary" data-dialog-open="profile-mentorship-dialog" data-alumni-id="105" aria-haspopup="dialog" aria-controls="profile-mentorship-dialog">
+                  <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                  <span>Request Mentorship</span>
+                </button>
+                <button type="button" id="profile-referral-btn" class="btn btn--secondary" data-dialog-open="profile-referral-dialog" data-alumni-id="105" aria-haspopup="dialog" aria-controls="profile-referral-dialog">
+                  <i data-lucide="send" aria-hidden="true"></i>
+                  <span>Request Referral</span>
+                </button>
+                <button type="button" id="profile-fav-btn" class="btn btn--ghost" data-action="toggle-favourite" data-alumni-id="105" aria-pressed="false">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                  <span>Add to Favourites</span>
+                </button>
+                <a id="profile-linkedin-link" href="https://www.linkedin.com/in/dev-malhotra-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>Visit LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <section id="profile-about-section" class="profile-detail__section" aria-labelledby="profile-about-heading">
+            <h2 id="profile-about-heading" class="profile-detail__section-title">About</h2>
+            <p id="profile-about-text" class="profile-detail__text">Fictional demo profile. Founder building developer-focused AI infrastructure after spending several years leading distributed cloud engineering teams. Enjoys mentoring students interested in systems engineering, product strategy, and early-stage entrepreneurship.</p>
+          </section>
+
+          <!-- Stage 6c: Experience, tech stack, achievements, and mentorship details will be placed here -->
+        </article>
+
+        <!-- Stage 6d: Profile request and confirmation dialogs will be placed here -->
       </main>
     </div>
   </div>

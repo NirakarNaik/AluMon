@@ -240,7 +240,95 @@
             </div>
           </div>
 
-          <!-- Stage 7c: Filters and rarity legend will be placed here -->
+          <!-- Stage 7c: Map Filters & Rarity Legend -->
+          <form id="map-filter-form" class="map-filters" role="search" action="map.html" method="get">
+            <div class="map-filters__search">
+              <label for="map-search-input" class="sr-only">Search city or country</label>
+              <input type="search" id="map-search-input" name="location" class="form-input" placeholder="Search city or country..." data-filter-key="location">
+              <button type="submit" id="map-search-submit-btn" class="btn btn--primary">Find</button>
+            </div>
+
+            <div class="map-filters__grid">
+              <div class="form-group">
+                <label for="map-filter-year" class="form-label">Graduation Year</label>
+                <select id="map-filter-year" name="graduation_year" class="form-select" data-filter-key="graduation-year">
+                  <option value="">All Years</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="2019">2019</option>
+                  <option value="2018">2018</option>
+                  <option value="2017">2017</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="map-filter-company" class="form-label">Company</label>
+                <select id="map-filter-company" name="company" class="form-select" data-filter-key="company">
+                  <option value="">All Companies</option>
+                  <option value="Google">Google</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Razorpay">Razorpay</option>
+                  <option value="NVIDIA">NVIDIA</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="NovaStack Labs">NovaStack Labs</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="map-filter-stack" class="form-label">Tech Stack</label>
+                <select id="map-filter-stack" name="tech_stack" class="form-select" data-filter-key="tech-stack">
+                  <option value="">All Technologies</option>
+                  <option value="Python">Python</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Go">Go</option>
+                  <option value="Java">Java</option>
+                  <option value="AWS">AWS</option>
+                  <option value="AI">AI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="map-filter-mentorship" class="form-label">Mentorship</label>
+                <select id="map-filter-mentorship" name="mentorship" class="form-select" data-filter-key="mentor-available">
+                  <option value="">Any Availability</option>
+                  <option value="true">Available</option>
+                  <option value="false">Unavailable</option>
+                </select>
+              </div>
+
+              <div class="form-group map-filters__reset">
+                <button type="reset" id="map-clear-filters-btn" class="btn btn--ghost" data-action="clear-map-filters">
+                  <i data-lucide="x" aria-hidden="true"></i>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div id="map-marker-legend" class="map-legend" role="region" aria-label="Map marker rarity legend">
+            <p class="map-legend__title">Marker Legend</p>
+            <ul class="map-legend__list">
+              <li class="map-legend__item" data-rarity="common">
+                <span class="map-legend__dot map-legend__dot--common" aria-hidden="true"></span>
+                <span class="badge badge--rarity badge--common">Common Alumni</span>
+              </li>
+              <li class="map-legend__item" data-rarity="rare">
+                <span class="map-legend__dot map-legend__dot--rare" aria-hidden="true"></span>
+                <span class="badge badge--rarity badge--rare">Rare Alumni</span>
+              </li>
+              <li class="map-legend__item" data-rarity="epic">
+                <span class="map-legend__dot map-legend__dot--epic" aria-hidden="true"></span>
+                <span class="badge badge--rarity badge--epic">Epic Alumni</span>
+              </li>
+              <li class="map-legend__item" data-rarity="legendary">
+                <span class="map-legend__dot map-legend__dot--legendary" aria-hidden="true"></span>
+                <span class="badge badge--rarity badge--legendary">Legendary Alumni</span>
+              </li>
+            </ul>
+          </div>
 
           <div class="map-layout">
             <div class="map-stage" data-state="idle">

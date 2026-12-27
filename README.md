@@ -61,28 +61,33 @@ Instead of searching through boring spreadsheets, discover alumni through collec
 | Chart.js         | Alumni analytics                          |
 | LocalStorage     | Favourites, requests and preferences      |
 
-**Architecture:** Vanilla HTML, CSS and JavaScript. No frontend framework required.
+**Architecture:** Vanilla HTML5, CSS3 and JavaScript. No frontend framework required.
+
+> **Current Status:** Complete semantic **HTML5 foundation only** (no CSS stylesheets, JavaScript logic, or backend implemented yet).
 
 ## 📂 Project Structure
 
 ```text
 ALUMON/
 │
-├── index.html
+├── index.html                  # Landing page
 ├── pages/
-│   ├── dashboard.html
-│   ├── directory.html
-│   ├── map.html
-│   └── profile.html
+│   ├── dashboard.html          # Trainer Dashboard
+│   ├── directory.html          # AlumonDex (alumni card directory)
+│   ├── map.html                # WorldQuest (global alumni map)
+│   ├── profile.html            # Standalone alumni profile
+│   ├── mentorship.html         # MentorGym (mentorship & referrals)
+│   └── admin.html              # Trainer Control Centre (admin & upload)
 │
-├── css/
+├── css/                        # Planned (placeholders linked in HTML)
 │   ├── style.css
 │   ├── cards.css
 │   ├── dashboard.css
 │   └── responsive.css
 │
-├── js/
+├── js/                         # Planned (placeholders linked in HTML)
 │   ├── app.js
+│   ├── dashboard.js
 │   ├── alumni.js
 │   ├── search.js
 │   ├── excelParser.js
@@ -90,10 +95,10 @@ ALUMON/
 │   ├── mentorship.js
 │   └── storage.js
 │
-├── data/
+├── data/                       # Planned
 │   └── alumni.json
 │
-├── assets/
+├── assets/                     # Planned
 │   ├── images/
 │   └── icons/
 │
@@ -116,6 +121,9 @@ Administrators can upload Excel files containing alumni information.
 | LinkedIn             | LinkedIn profile URL    |
 | City                 | Current city            |
 | Country              | Current country         |
+| Latitude             | Geographic latitude     |
+| Longitude            | Geographic longitude    |
+| Email (optional)     | Contact email address   |
 
 Excel data is parsed using SheetJS and converted into JavaScript objects for dynamic rendering.
 
@@ -130,18 +138,16 @@ Excel data is parsed using SheetJS and converted into JavaScript objects for dyn
 
 ## 🗺️ Development Roadmap
 
-- [ ] Project concept and feature planning
-- [ ] Responsive landing page
-- [ ] Alumni trading card interface
-- [ ] Excel upload and parsing
-- [ ] Search and filtering
-- [ ] Detailed alumni profiles
-- [ ] Interactive global alumni map
-- [ ] Bookmark functionality
-- [ ] Mentorship and referral requests
-- [ ] Analytics dashboard
+- [x] Project concept and feature planning
+- [x] Semantic HTML5 foundation across all 7 pages
+- [ ] CSS design system, trading card themes and responsive layout
+- [ ] JavaScript interactivity, search and filtering
+- [ ] Excel upload and SheetJS parsing
+- [ ] Interactive global map (Leaflet.js + OpenStreetMap)
+- [ ] LocalStorage favourites and mentorship/referral requests
+- [ ] Analytics charts (Chart.js)
 - [ ] Recommendation system
-- [ ] Dark mode and UI polish
+- [ ] Light/dark mode toggle and UI polish
 
 ## 🔮 Future Scope
 

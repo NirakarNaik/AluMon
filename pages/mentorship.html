@@ -180,9 +180,35 @@
         </div>
       </header>
 
-      <!-- Page Content Container (populated in Stages 9 & 10) -->
+      <!-- Page Content Container -->
       <main id="main-content" class="main-content" tabindex="-1">
-        <!-- STAGES 9 & 10: MentorGym discovery, request dialogs, and request tracker will be placed here -->
+        <!-- Stage 9a: MentorGym Header & Stats -->
+        <section id="mentorgym-header" class="page-hero mentor-header" aria-labelledby="mentorgym-heading" data-demo="true">
+          <div class="mentor-header__copy">
+            <h1 id="mentorgym-heading" class="mentor-header__title">MENTORGYM</h1>
+            <p class="mentor-header__subtitle">Train with the best. Level up faster.</p>
+          </div>
+
+          <div class="mentor-header__stats" aria-label="Mentorship summary statistics">
+            <div class="mini-stat" data-stat-key="available-mentors">
+              <span class="mini-stat__label">Available Mentors</span>
+              <span id="mentor-available-count" class="mini-stat__value" data-count-target="available-mentors">320</span>
+            </div>
+            <div class="mini-stat" data-stat-key="requests-sent">
+              <span class="mini-stat__label">Requests Sent</span>
+              <span id="mentor-sent-count" class="mini-stat__value" data-count-target="requests-sent">3</span>
+            </div>
+            <div class="mini-stat" data-stat-key="requests-accepted">
+              <span class="mini-stat__label">Accepted Requests</span>
+              <span id="mentor-accepted-count" class="mini-stat__value" data-count-target="requests-accepted">1</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 9b: Mentorship categories will be placed here -->
+        <!-- Stage 9c: Mentor discovery cards will be placed here -->
+        <!-- Stage 9d: Referral discovery section will be placed here -->
+        <!-- STAGE 10: My Requests tracker, request dialogs, and empty state will be placed here -->
       </main>
     </div>
   </div>

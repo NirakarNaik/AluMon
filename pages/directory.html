@@ -777,10 +777,102 @@
             <a id="favourites-browse-link" href="#dex-collection-section" class="btn btn--secondary">Browse Alumni Cards</a>
           </div>
         </section>
-        <!-- STAGE 6: Alumni profile dialog will be placed here -->
       </main>
     </div>
   </div>
+
+  <!-- Stage 6a: Alumni Profile Detail Dialog -->
+  <dialog id="alumni-profile-dialog" class="dialog dialog--profile" aria-labelledby="profile-dialog-name">
+    <div class="dialog__header">
+      <div class="dialog__header-meta">
+        <span id="profile-dialog-rarity" class="badge badge--rarity badge--legendary" data-rarity="legendary">Legendary</span>
+        <span id="profile-dialog-availability" class="badge badge--availability badge--available">Mentor Open</span>
+      </div>
+      <button type="button" id="profile-dialog-close-btn" class="btn btn--icon" data-dialog-close="alumni-profile-dialog" aria-label="Close alumni profile">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="dialog__body profile-detail" data-alumni-id="105" data-rarity="legendary" data-company="NovaStack Labs" data-graduation-year="2017" data-city="Singapore" data-country="Singapore">
+      <section class="profile-detail__hero" aria-label="Alumni overview">
+        <img id="profile-dialog-avatar" class="profile-detail__portrait" src="https://placehold.co/320x320/202C42/FACC15?text=DM" alt="Large portrait placeholder for Dev Malhotra" width="160" height="160">
+        <div class="profile-detail__identity">
+          <h2 id="profile-dialog-name" class="profile-detail__name">Dev Malhotra</h2>
+          <p id="profile-dialog-designation" class="profile-detail__designation">Founder</p>
+          <p id="profile-dialog-company" class="profile-detail__company">NovaStack Labs</p>
+          <div class="profile-detail__meta">
+            <span id="profile-dialog-year" class="profile-detail__meta-item">
+              <i data-lucide="graduation-cap" aria-hidden="true"></i>
+              <span>Class of 2017</span>
+            </span>
+            <span id="profile-dialog-location" class="profile-detail__meta-item">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Singapore</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-detail__section" aria-labelledby="profile-dialog-about-heading">
+        <h3 id="profile-dialog-about-heading" class="profile-detail__section-title">About</h3>
+        <p id="profile-dialog-about" class="profile-detail__text">Fictional demo profile. Founder building developer-focused AI infrastructure after spending several years leading distributed cloud engineering teams.</p>
+      </section>
+
+      <section class="profile-detail__section" aria-labelledby="profile-dialog-exp-heading">
+        <h3 id="profile-dialog-exp-heading" class="profile-detail__section-title">Professional Experience</h3>
+        <ol id="profile-dialog-experience" class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__role">Founder &amp; CEO</p>
+            <p class="timeline__org">NovaStack Labs · 2021 – Present</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__role">Staff Software Engineer</p>
+            <p class="timeline__org">CloudBridge Systems · 2017 – 2021</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="profile-detail__section" aria-labelledby="profile-dialog-stack-heading">
+        <h3 id="profile-dialog-stack-heading" class="profile-detail__section-title">Tech Stack</h3>
+        <ul id="profile-dialog-skills" class="badge-list" aria-label="Technologies and skills">
+          <li class="badge badge--skill">Python</li>
+          <li class="badge badge--skill">AI</li>
+          <li class="badge badge--skill">Cloud Architecture</li>
+        </ul>
+      </section>
+
+      <section class="profile-detail__section" aria-labelledby="profile-dialog-achievements-heading">
+        <h3 id="profile-dialog-achievements-heading" class="profile-detail__section-title">Achievements</h3>
+        <ul id="profile-dialog-achievements" class="badge-list" aria-label="Achievements">
+          <li class="badge badge--achievement">Founder Tier Alumni</li>
+          <li class="badge badge--achievement">Top Campus Mentor</li>
+        </ul>
+      </section>
+
+      <div class="profile-detail__actions">
+        <a id="profile-dialog-mentorship-btn" href="mentorship.html#mentor-request-dialog" class="btn btn--primary" data-action="request-mentorship" data-alumni-id="105">
+          <i data-lucide="graduation-cap" aria-hidden="true"></i>
+          <span>Request Mentorship</span>
+        </a>
+        <a id="profile-dialog-referral-btn" href="mentorship.html#referral-section" class="btn btn--secondary" data-action="request-referral" data-alumni-id="105">
+          <i data-lucide="send" aria-hidden="true"></i>
+          <span>Request Referral</span>
+        </a>
+        <button type="button" id="profile-dialog-fav-btn" class="btn btn--ghost" data-action="toggle-favourite" data-alumni-id="105" aria-pressed="false">
+          <i data-lucide="bookmark" aria-hidden="true"></i>
+          <span>Add to Favourites</span>
+        </button>
+        <a id="profile-dialog-linkedin-btn" href="https://www.linkedin.com/in/dev-malhotra-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+          <i data-lucide="linkedin" aria-hidden="true"></i>
+          <span>Visit LinkedIn</span>
+        </a>
+        <a id="profile-dialog-full-link" href="profile.html?id=105" class="btn btn--ghost">
+          <i data-lucide="external-link" aria-hidden="true"></i>
+          <span>Open Full Profile</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Mobile Navigation Drawer Placeholder -->
   <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">

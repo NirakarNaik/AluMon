@@ -470,7 +470,123 @@
           </div>
         </section>
 
-        <!-- Stage 3b: Recent activity will be placed here -->
+        <!-- Stage 3b: Recent Activity Section -->
+        <section id="dashboard-recent-activity" class="dashboard-section" aria-labelledby="recent-activity-heading" data-demo="true">
+          <div class="section-header">
+            <h2 id="recent-activity-heading" class="section-header__title">Recent Activity</h2>
+            <p class="section-header__subtitle">Latest demo updates across alumni profiles, mentorship, and milestones.</p>
+          </div>
+
+          <div class="activity-grid">
+            <article id="activity-recent-alumni" class="activity-panel" aria-labelledby="activity-alumni-title">
+              <div class="activity-panel__header">
+                <h3 id="activity-alumni-title" class="activity-panel__title">
+                  <i data-lucide="user-plus" aria-hidden="true"></i>
+                  <span>Recently Added Alumni</span>
+                </h3>
+                <a id="activity-alumni-link" href="directory.html" class="activity-panel__link">View directory</a>
+              </div>
+              <ul id="recent-alumni-list" class="activity-list" data-state="ready">
+                <li class="activity-list__item" data-alumni-id="103" data-rarity="common">
+                  <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/94A3B8?text=KR" alt="Kabir Rao avatar" width="36" height="36">
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><a href="profile.html?id=103" class="activity-list__name">Kabir Rao</a> joined from Razorpay (Class of 2023).</p>
+                    <time class="activity-list__time" datetime="2026-12-26">2 days ago</time>
+                  </div>
+                  <span class="badge badge--rarity badge--common">Common</span>
+                </li>
+                <li class="activity-list__item" data-alumni-id="104" data-rarity="epic">
+                  <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/8B5CF6?text=AD" alt="Ananya Das avatar" width="36" height="36">
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><a href="profile.html?id=104" class="activity-list__name">Ananya Das</a> joined from NVIDIA (Class of 2020).</p>
+                    <time class="activity-list__time" datetime="2026-12-24">4 days ago</time>
+                  </div>
+                  <span class="badge badge--rarity badge--epic">Epic</span>
+                </li>
+                <li class="activity-list__item" data-alumni-id="106" data-rarity="epic">
+                  <img class="avatar avatar--sm" src="https://placehold.co/64x64/202C42/8B5CF6?text=IV" alt="Ishita Verma avatar" width="36" height="36">
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><a href="profile.html?id=106" class="activity-list__name">Ishita Verma</a> joined from Amazon (Class of 2018).</p>
+                    <time class="activity-list__time" datetime="2026-12-21">1 week ago</time>
+                  </div>
+                  <span class="badge badge--rarity badge--epic">Epic</span>
+                </li>
+              </ul>
+            </article>
+
+            <article id="activity-mentorship-requests" class="activity-panel" aria-labelledby="activity-requests-title">
+              <div class="activity-panel__header">
+                <h3 id="activity-requests-title" class="activity-panel__title">
+                  <i data-lucide="message-square" aria-hidden="true"></i>
+                  <span>Recent Mentorship Requests</span>
+                </h3>
+                <a id="activity-requests-link" href="mentorship.html#my-requests-section" class="activity-panel__link">View requests</a>
+              </div>
+              <ul id="recent-requests-list" class="activity-list" data-state="ready">
+                <li class="activity-list__item" data-request-status="accepted" data-alumni-id="101">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text">Interview preparation request to <strong>Aarav Sharma</strong>.</p>
+                    <time class="activity-list__time" datetime="2026-12-27">Yesterday</time>
+                  </div>
+                  <span class="badge badge--status badge--accepted">Accepted</span>
+                </li>
+                <li class="activity-list__item" data-request-status="pending" data-alumni-id="102">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="clock" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text">Product Management guidance request to <strong>Riya Mehta</strong>.</p>
+                    <time class="activity-list__time" datetime="2026-12-25">3 days ago</time>
+                  </div>
+                  <span class="badge badge--status badge--pending">Pending</span>
+                </li>
+                <li class="activity-list__item" data-request-status="pending" data-alumni-id="105">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="clock" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text">Startup mentorship request to <strong>Dev Malhotra</strong>.</p>
+                    <time class="activity-list__time" datetime="2026-12-23">5 days ago</time>
+                  </div>
+                  <span class="badge badge--status badge--pending">Pending</span>
+                </li>
+              </ul>
+            </article>
+
+            <article id="activity-unlocked-achievements" class="activity-panel" aria-labelledby="activity-achievements-title">
+              <div class="activity-panel__header">
+                <h3 id="activity-achievements-title" class="activity-panel__title">
+                  <i data-lucide="trophy" aria-hidden="true"></i>
+                  <span>Newly Unlocked Achievements</span>
+                </h3>
+                <span class="badge badge--achievement">+350 XP</span>
+              </div>
+              <ul id="recent-achievements-list" class="activity-list" data-state="ready">
+                <li class="activity-list__item" data-achievement="global-scout">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="compass" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><strong>Global Scout</strong> — Explored alumni across 5 countries in WorldQuest.</p>
+                    <time class="activity-list__time" datetime="2026-12-27">Yesterday</time>
+                  </div>
+                  <span class="badge badge--achievement">+150 XP</span>
+                </li>
+                <li class="activity-list__item" data-achievement="card-collector">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><strong>Card Collector</strong> — Bookmarked your first Legendary alumni profile.</p>
+                    <time class="activity-list__time" datetime="2026-12-24">4 days ago</time>
+                  </div>
+                  <span class="badge badge--achievement">+100 XP</span>
+                </li>
+                <li class="activity-list__item" data-achievement="gym-challenger">
+                  <span class="activity-list__icon" aria-hidden="true"><i data-lucide="award" aria-hidden="true"></i></span>
+                  <div class="activity-list__content">
+                    <p class="activity-list__text"><strong>Gym Challenger</strong> — Sent your first mentorship request in MentorGym.</p>
+                    <time class="activity-list__time" datetime="2026-12-20">1 week ago</time>
+                  </div>
+                  <span class="badge badge--achievement">+100 XP</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <!-- Stage 3c: Analytics chart containers and loading states will be placed here -->
       </main>
     </div>

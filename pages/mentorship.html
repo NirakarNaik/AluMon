@@ -331,7 +331,63 @@
             </article>
           </div>
         </section>
-        <!-- Stage 9d: Referral discovery section will be placed here -->
+        <!-- Stage 9d: Referral Discovery Section -->
+        <section id="referral-section" class="referral-discovery" aria-labelledby="referral-heading" data-demo="true">
+          <div class="section-header">
+            <h2 id="referral-heading" class="section-header__title">Request a Referral</h2>
+            <p class="section-header__subtitle">Discover alumni open to sharing referrals for internships and full-time roles.</p>
+          </div>
+
+          <div id="referral-cards-grid" class="mentor-grid" data-state="ready" role="list" aria-label="Alumni available for referrals">
+            <article id="referral-card-106" class="mentor-card mentor-card--referral" role="listitem" data-alumni-id="106" data-rarity="epic" data-company="Amazon" data-graduation-year="2018" data-experience-years="8" data-referral-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/8B5CF6?text=IV" alt="Portrait placeholder for Ishita Verma" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Ishita Verma</h3>
+                  <p class="mentor-card__role">Senior Backend Engineer · Amazon</p>
+                  <p class="mentor-card__meta">London, UK · Class of 2018</p>
+                </div>
+                <span class="badge badge--availability badge--available">Referrals Open</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Ishita Verma target teams">
+                <li class="badge badge--skill">Backend Engineering</li>
+                <li class="badge badge--skill">Java</li>
+                <li class="badge badge--skill">AWS</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="referral-linkedin-106" href="https://www.linkedin.com/in/ishita-verma-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="referral-request-btn-106" class="btn btn--secondary" data-action="request-referral" data-alumni-id="106" data-dialog-open="referral-request-dialog" aria-haspopup="dialog" aria-controls="referral-request-dialog">Request Referral</button>
+              </div>
+            </article>
+
+            <article id="referral-card-103" class="mentor-card mentor-card--referral" role="listitem" data-alumni-id="103" data-rarity="common" data-company="Razorpay" data-graduation-year="2023" data-experience-years="3" data-referral-available="true">
+              <div class="mentor-card__header">
+                <img class="avatar avatar--md mentor-card__avatar" src="https://placehold.co/96x96/202C42/94A3B8?text=KR" alt="Portrait placeholder for Kabir Rao" width="64" height="64">
+                <div class="mentor-card__identity">
+                  <h3 class="mentor-card__name">Kabir Rao</h3>
+                  <p class="mentor-card__role">Full Stack Developer · Razorpay</p>
+                  <p class="mentor-card__meta">Bengaluru, India · Class of 2023</p>
+                </div>
+                <span class="badge badge--availability badge--available">Referrals Open</span>
+              </div>
+              <ul class="badge-list mentor-card__expertise" aria-label="Kabir Rao target teams">
+                <li class="badge badge--skill">Full Stack Development</li>
+                <li class="badge badge--skill">Node.js</li>
+                <li class="badge badge--skill">PostgreSQL</li>
+              </ul>
+              <div class="mentor-card__footer">
+                <a id="referral-linkedin-103" href="https://www.linkedin.com/in/kabir-rao-demo" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                  <i data-lucide="linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <button type="button" id="referral-request-btn-103" class="btn btn--secondary" data-action="request-referral" data-alumni-id="103" data-dialog-open="referral-request-dialog" aria-haspopup="dialog" aria-controls="referral-request-dialog">Request Referral</button>
+              </div>
+            </article>
+          </div>
+        </section>
         <!-- STAGE 10: My Requests tracker, request dialogs, and empty state will be placed here -->
       </main>
     </div>

@@ -699,7 +699,84 @@
             </article>
           </div>
         </section>
-        <!-- Stage 5c: Empty states, favourites section, and loading skeletons will be placed here -->
+        <!-- Stage 5c: Empty States, Favourites Section & Loading States -->
+        <section id="dex-empty-state" class="empty-state" data-state="empty" aria-labelledby="dex-empty-heading" hidden>
+          <span class="empty-state__icon" aria-hidden="true">
+            <i data-lucide="search-x" aria-hidden="true"></i>
+          </span>
+          <h2 id="dex-empty-heading" class="empty-state__title">No alumni found</h2>
+          <p class="empty-state__description">No profiles match your current search or filters. Try adjusting your keywords or resetting all filters.</p>
+          <button type="button" id="dex-empty-reset-btn" class="btn btn--secondary" data-action="clear-filters">Reset Filters</button>
+        </section>
+
+        <section id="dex-loading-state" class="loading-state" data-state="loading" aria-busy="true" aria-live="polite" hidden>
+          <p class="sr-only">Loading alumni cards...</p>
+          <div class="alumni-grid">
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--badge"></div>
+              <div class="skeleton skeleton--avatar"></div>
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--text"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="favourites-section" class="favourites-section" aria-labelledby="favourites-heading">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="favourites-heading" class="section-header__title">Your Favourites</h2>
+              <p class="section-header__subtitle">Bookmarked alumni cards saved to your collection.</p>
+            </div>
+            <span id="favourites-count" class="badge badge--achievement" data-count-target="favourites">0 saved</span>
+          </div>
+
+          <div id="favourites-grid" class="alumni-grid" data-state="empty" role="list" aria-label="Favourite alumni cards" hidden></div>
+
+          <div id="favourites-empty-state" class="empty-state" data-state="empty">
+            <span class="empty-state__icon" aria-hidden="true">
+              <i data-lucide="bookmark" aria-hidden="true"></i>
+            </span>
+            <h3 class="empty-state__title">No favourites yet</h3>
+            <p class="empty-state__description">Bookmark alumni cards in AlumonDex to build your personal career collection.</p>
+            <a id="favourites-browse-link" href="#dex-collection-section" class="btn btn--secondary">Browse Alumni Cards</a>
+          </div>
+        </section>
         <!-- STAGE 6: Alumni profile dialog will be placed here -->
       </main>
     </div>

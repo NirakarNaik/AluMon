@@ -230,7 +230,110 @@
               </button>
             </div>
 
-            <!-- Stage 4c: Filters panel will be placed here -->
+            <!-- Stage 4c: Collapsible Filters Panel -->
+            <details id="dex-filters-panel" class="filter-panel" open>
+              <summary id="dex-filters-toggle" class="filter-panel__summary">
+                <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+                <span>Filters</span>
+              </summary>
+
+              <div class="filter-panel__grid">
+                <div class="form-group">
+                  <label for="filter-name" class="form-label">Name</label>
+                  <input type="text" id="filter-name" name="name" class="form-input" placeholder="e.g. Aarav Sharma" data-filter-key="name">
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-company" class="form-label">Company</label>
+                  <select id="filter-company" name="company" class="form-select" data-filter-key="company">
+                    <option value="">All Companies</option>
+                    <option value="Google">Google</option>
+                    <option value="Microsoft">Microsoft</option>
+                    <option value="Razorpay">Razorpay</option>
+                    <option value="NVIDIA">NVIDIA</option>
+                    <option value="Amazon">Amazon</option>
+                    <option value="NovaStack Labs">NovaStack Labs</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-graduation-year" class="form-label">Graduation Year</label>
+                  <select id="filter-graduation-year" name="graduation_year" class="form-select" data-filter-key="graduation-year">
+                    <option value="">All Years</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-tech-stack" class="form-label">Tech Stack</label>
+                  <select id="filter-tech-stack" name="tech_stack" class="form-select" data-filter-key="tech-stack">
+                    <option value="">All Technologies</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="TypeScript">TypeScript</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="PostgreSQL">PostgreSQL</option>
+                    <option value="Python">Python</option>
+                    <option value="PyTorch">PyTorch</option>
+                    <option value="Go">Go</option>
+                    <option value="Kubernetes">Kubernetes</option>
+                    <option value="Java">Java</option>
+                    <option value="AWS">AWS</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-designation" class="form-label">Designation</label>
+                  <select id="filter-designation" name="designation" class="form-select" data-filter-key="designation">
+                    <option value="">All Designations</option>
+                    <option value="Software Engineer">Software Engineer</option>
+                    <option value="Full Stack Developer">Full Stack Developer</option>
+                    <option value="Senior Backend Engineer">Senior Backend Engineer</option>
+                    <option value="AI Engineer">AI Engineer</option>
+                    <option value="Product Manager">Product Manager</option>
+                    <option value="Founder">Founder</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-country" class="form-label">Country</label>
+                  <select id="filter-country" name="country" class="form-select" data-filter-key="country">
+                    <option value="">All Countries</option>
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Germany">Germany</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-mentorship" class="form-label">Mentorship Availability</label>
+                  <select id="filter-mentorship" name="mentorship" class="form-select" data-filter-key="mentor-available">
+                    <option value="">Any Availability</option>
+                    <option value="true">Available for Mentorship</option>
+                    <option value="false">Currently Unavailable</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-rarity" class="form-label">Card Rarity</label>
+                  <select id="filter-rarity" name="rarity" class="form-select" data-filter-key="rarity">
+                    <option value="">All Rarities</option>
+                    <option value="common">Common</option>
+                    <option value="rare">Rare</option>
+                    <option value="epic">Epic</option>
+                    <option value="legendary">Legendary</option>
+                  </select>
+                </div>
+              </div>
+            </details>
             <!-- Stage 4d: Controls row will be placed here -->
           </form>
         </section>

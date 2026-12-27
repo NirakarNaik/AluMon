@@ -388,10 +388,67 @@
             </article>
           </div>
         </section>
-        <!-- STAGE 10: My Requests tracker, request dialogs, and empty state will be placed here -->
+        <!-- Stage 10c: My Requests tracker and empty state will be placed here -->
       </main>
     </div>
   </div>
+
+  <!-- Stage 10a: Mentorship Request Dialog -->
+  <dialog id="mentor-request-dialog" class="dialog dialog--form" aria-labelledby="mentor-request-dialog-title">
+    <div class="dialog__header">
+      <h2 id="mentor-request-dialog-title" class="dialog__title">Request Mentorship</h2>
+      <button type="button" id="mentor-request-close-btn" class="btn btn--icon" data-dialog-close="mentor-request-dialog" aria-label="Close mentorship request dialog">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <form id="mentor-request-form" class="form" data-request-type="mentorship">
+        <div class="form-group">
+          <label for="mentor-request-selected" class="form-label">Selected Mentor</label>
+          <select id="mentor-request-selected" name="mentor_id" class="form-select" required>
+            <option value="">Choose a mentor</option>
+            <option value="101">Aarav Sharma — Software Engineer, Google</option>
+            <option value="102">Riya Mehta — Product Manager, Microsoft</option>
+            <option value="104">Ananya Das — AI Engineer, NVIDIA</option>
+            <option value="105">Dev Malhotra — Founder, NovaStack Labs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mentor-request-student" class="form-label">Student Name</label>
+          <input type="text" id="mentor-request-student" name="student_name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="mentor-request-purpose" class="form-label">Request Purpose</label>
+          <select id="mentor-request-purpose" name="purpose" class="form-select" required>
+            <option value="">Select purpose</option>
+            <option value="software-engineering">Software Engineering</option>
+            <option value="full-stack-development">Full Stack Development</option>
+            <option value="artificial-intelligence">Artificial Intelligence</option>
+            <option value="product-management">Product Management</option>
+            <option value="entrepreneurship">Entrepreneurship</option>
+            <option value="career-guidance">Career Guidance</option>
+            <option value="interview-preparation">Interview Preparation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mentor-request-channel" class="form-label">Preferred Communication Method</label>
+          <select id="mentor-request-channel" name="communication" class="form-select" required>
+            <option value="email">Email</option>
+            <option value="linkedin">LinkedIn Message</option>
+            <option value="video-call">Video Call</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mentor-request-message" class="form-label">Message</label>
+          <textarea id="mentor-request-message" name="message" class="form-textarea" rows="4" placeholder="Introduce yourself and share what you would like help with." required></textarea>
+        </div>
+        <div class="dialog__actions">
+          <button type="button" id="mentor-request-cancel-btn" class="btn btn--ghost" data-dialog-close="mentor-request-dialog">Cancel</button>
+          <button type="submit" id="mentor-request-submit-btn" class="btn btn--primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <!-- Mobile Navigation Drawer Placeholder -->
   <dialog id="mobile-nav-dialog" class="dialog dialog--drawer" aria-labelledby="mobile-nav-title">

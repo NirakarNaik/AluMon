@@ -163,6 +163,11 @@ function renderChart(canvasId, entries, config) {
   clearChartFallback(canvasId);
   destroyChart(canvasId);
 
+  if (canvas.parentElement) {
+    canvas.parentElement.style.position = "relative";
+    canvas.parentElement.style.height = "240px";
+  }
+
   const colors = getChartColors();
   const labels = entries.map(([label]) => label);
   const data = entries.map(([, count]) => count);

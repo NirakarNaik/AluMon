@@ -393,13 +393,14 @@
           <div class="section-header section-header--split">
             <div class="section-header__group">
               <h2 id="my-requests-heading" class="section-header__title">My Requests</h2>
-              <p class="section-header__subtitle">Track the status of your mentorship and referral requests.</p>
+              <p class="section-header__subtitle">Track your requests. Accept and decline are browser-only demo controls — no real message is sent.</p>
             </div>
             <div class="status-filters" role="group" aria-label="Filter requests by status">
               <button type="button" id="req-filter-all" class="btn btn--secondary is-active" data-status-filter="all" aria-pressed="true">All</button>
               <button type="button" id="req-filter-pending" class="btn btn--ghost" data-status-filter="pending" aria-pressed="false">Pending</button>
               <button type="button" id="req-filter-accepted" class="btn btn--ghost" data-status-filter="accepted" aria-pressed="false">Accepted</button>
               <button type="button" id="req-filter-declined" class="btn btn--ghost" data-status-filter="declined" aria-pressed="false">Declined</button>
+              <button type="button" id="req-filter-cancelled" class="btn btn--ghost" data-status-filter="cancelled" aria-pressed="false">Cancelled</button>
             </div>
           </div>
 
@@ -524,8 +525,12 @@
           <input type="text" id="referral-request-student" name="student_name" class="form-input" placeholder="Enter your full name" required>
         </div>
         <div class="form-group">
-          <label for="referral-request-role" class="form-label">Target Role or Job Link</label>
+          <label for="referral-request-role" class="form-label">Target Role</label>
           <input type="text" id="referral-request-role" name="role_url" class="form-input" placeholder="e.g. Backend Engineer Intern" required>
+        </div>
+        <div class="form-group">
+          <label for="referral-request-company" class="form-label">Target Company</label>
+          <input type="text" id="referral-request-company" name="target_company" class="form-input" placeholder="e.g. Google" required>
         </div>
         <div class="form-group">
           <label for="referral-request-resume" class="form-label">Resume URL</label>

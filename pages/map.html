@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="../css/cards.css">
   <link rel="stylesheet" href="../css/responsive.css">
 
-  <!-- External library placeholder: Lucide Icons -->
-  <!-- External library placeholder: Leaflet.js CSS & JS (for #alumni-world-map in Stage 7+) -->
+  <!-- Pinned Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
 </head>
 <body class="app-body" data-page="map">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -291,6 +293,13 @@
               </div>
 
               <div class="form-group">
+                <label for="map-filter-country" class="form-label">Country</label>
+                <select id="map-filter-country" name="country" class="form-select" data-filter-key="country">
+                  <option value="">All Countries</option>
+                </select>
+              </div>
+
+              <div class="form-group">
                 <label for="map-filter-mentorship" class="form-label">Mentorship</label>
                 <select id="map-filter-mentorship" name="mentorship" class="form-select" data-filter-key="mentor-available">
                   <option value="">Any Availability</option>
@@ -335,6 +344,8 @@
               <div id="alumni-world-map" class="world-map" role="application" aria-label="WorldQuest alumni world map container for Leaflet.js and OpenStreetMap" data-map-provider="leaflet-osm" data-default-lat="20.5937" data-default-lng="78.9629" data-default-zoom="3">
                 <p class="world-map__placeholder">Interactive alumni map powered by Leaflet.js and OpenStreetMap will render here.</p>
               </div>
+
+              <div id="map-list-view" class="hotspots-grid" role="list" aria-label="Alumni grouped by city" hidden></div>
               <!-- Stage 8c: Map Loading & Empty-Result States -->
               <div id="map-loading-state" class="loading-state loading-state--overlay" data-state="loading" aria-busy="true" aria-live="polite" hidden>
                 <div class="skeleton skeleton--map" aria-hidden="true"></div>
@@ -519,6 +530,18 @@
             </article>
           </div>
         </section>
+
+        <!-- Unmapped Alumni Section (never invent missing coordinates) -->
+        <section id="worldquest-unmapped" class="admin-section" aria-labelledby="unmapped-heading">
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="unmapped-heading" class="section-header__title">Location Unavailable</h2>
+              <p class="section-header__subtitle">Alumni records without valid latitude and longitude are listed here instead of guessing map pins.</p>
+            </div>
+            <span id="map-unmapped-count" class="badge badge--availability badge--busy">0 unmapped</span>
+          </div>
+          <div id="map-unmapped-list" class="requests-list" role="list" aria-label="Alumni without map coordinates"></div>
+        </section>
       </main>
     </div>
   </div>
@@ -638,6 +661,10 @@
       </form>
     </div>
   </dialog>
+
+  <!-- Pinned Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
 
   <!-- Application entry point (ES6 module) -->
   <script type="module" src="../js/app.js"></script>

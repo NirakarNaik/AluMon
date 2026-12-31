@@ -545,12 +545,18 @@ async function initDirectoryPage() {
 }
 
 async function initProfilePage() {
-  const [{ bindCardActions }, { initStandaloneProfilePage }] = await Promise.all([
+  const [
+    { bindCardActions },
+    { initStandaloneProfilePage },
+    { initProfileRequestForms }
+  ] = await Promise.all([
     import("./alumni.js"),
-    import("./profile.js")
+    import("./profile.js"),
+    import("./mentorship.js")
   ]);
   bindCardActions();
   initStandaloneProfilePage();
+  initProfileRequestForms();
 }
 
 async function initCurrentPage(page) {
@@ -566,13 +572,21 @@ async function initCurrentPage(page) {
     case "profile":
       await initProfilePage();
       break;
-    case "dashboard":
-    case "map":
-    case "mentorship": {
+    case "dashboard": {
       const { bindCardActions } = await import("./alumni.js");
       const { syncFavouriteButtons } = await import("./favourites.js");
       bindCardActions();
       syncFavouriteButtons();
+      break;
+    }
+    case "map": {
+      const { initWorldQuestMap } = await import("./map.js");
+      initWorldQuestMap();
+      break;
+    }
+    case "mentorship": {
+      const { initMentorshipPage } = await import("./mentorship.js");
+      initMentorshipPage();
       break;
     }
     case "admin": {

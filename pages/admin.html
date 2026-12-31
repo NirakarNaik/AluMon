@@ -225,9 +225,9 @@
               <div id="admin-validation-summary" class="validation-summary" data-state="idle" aria-live="polite">
                 <p class="validation-summary__text">Validation summary will appear here once a spreadsheet is selected.</p>
               </div>
-              <button type="submit" id="admin-upload-submit-btn" class="btn btn--primary" data-dialog-open="admin-upload-result-dialog" aria-haspopup="dialog" aria-controls="admin-upload-result-dialog">
+              <button type="submit" id="admin-upload-submit-btn" class="btn btn--primary">
                 <i data-lucide="upload" aria-hidden="true"></i>
-                <span>Upload Alumni Data</span>
+                <span>Preview Spreadsheet</span>
               </button>
             </div>
           </form>
@@ -235,26 +235,37 @@
           <div id="admin-expected-columns" class="expected-columns" aria-labelledby="expected-columns-heading">
             <h3 id="expected-columns-heading" class="expected-columns__title">Expected Excel Columns</h3>
             <ul class="badge-list" aria-label="Required and optional Excel columns">
-              <li class="badge badge--skill">Name</li>
-              <li class="badge badge--skill">Company</li>
-              <li class="badge badge--skill">Designation</li>
-              <li class="badge badge--skill">Graduation Year</li>
-              <li class="badge badge--skill">Tech Stack</li>
-              <li class="badge badge--skill">LinkedIn</li>
-              <li class="badge badge--skill">City</li>
-              <li class="badge badge--skill">Country</li>
-              <li class="badge badge--skill">Latitude</li>
-              <li class="badge badge--skill">Longitude</li>
-              <li class="badge badge--availability badge--busy">Email (optional)</li>
+              <li class="badge badge--skill">Name *</li>
+              <li class="badge badge--skill">Company *</li>
+              <li class="badge badge--skill">Designation *</li>
+              <li class="badge badge--skill">Graduation Year *</li>
+              <li class="badge badge--skill">City *</li>
+              <li class="badge badge--skill">Country *</li>
+              <li class="badge badge--availability badge--busy">Tech Stack (comma-sep)</li>
+              <li class="badge badge--availability badge--busy">LinkedIn</li>
+              <li class="badge badge--availability badge--busy">Email</li>
+              <li class="badge badge--availability badge--busy">Latitude</li>
+              <li class="badge badge--availability badge--busy">Longitude</li>
+              <li class="badge badge--availability badge--busy">Experience</li>
+              <li class="badge badge--availability badge--busy">Mentorship Availability</li>
+              <li class="badge badge--availability badge--busy">Rarity</li>
+              <li class="badge badge--availability badge--busy">About</li>
+              <li class="badge badge--availability badge--busy">Achievements (semicolon-sep)</li>
             </ul>
           </div>
         </section>
 
         <!-- Stage 11b: Upload Preview Table & Import Summary -->
         <section id="admin-preview-section" class="admin-section" aria-labelledby="admin-preview-heading" data-demo="true">
-          <div class="section-header">
-            <h2 id="admin-preview-heading" class="section-header__title">Upload Preview</h2>
-            <p class="section-header__subtitle">Sample parsed rows demonstrating validation status before import.</p>
+          <div class="section-header section-header--split">
+            <div class="section-header__group">
+              <h2 id="admin-preview-heading" class="section-header__title">Upload Preview</h2>
+              <p class="section-header__subtitle">Review every row and any errors before confirming import of valid rows.</p>
+            </div>
+            <button type="button" id="admin-confirm-import-btn" class="btn btn--primary" disabled>
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>Confirm Import</span>
+            </button>
           </div>
 
           <div class="import-summary" aria-label="Import summary counts">
@@ -286,6 +297,7 @@
                   <th scope="col">Graduation Year</th>
                   <th scope="col">Location</th>
                   <th scope="col">Validation Status</th>
+                  <th scope="col">Details</th>
                 </tr>
               </thead>
               <tbody id="admin-upload-preview-body" data-state="ready">
@@ -324,7 +336,7 @@
               <h2 id="manage-directory-heading" class="section-header__title">Manage Directory</h2>
               <p class="section-header__subtitle">Review, search, add, edit, or delete alumni records (<span id="manage-total-count" data-count-target="managed-alumni">2,450</span> total).</p>
             </div>
-            <button type="button" id="admin-add-alumni-btn" class="btn btn--primary" data-action="add-alumni" data-dialog-open="admin-alumni-dialog" aria-haspopup="dialog" aria-controls="admin-alumni-dialog">
+            <button type="button" id="admin-add-alumni-btn" class="btn btn--primary" data-action="add-alumni" aria-haspopup="dialog" aria-controls="admin-alumni-dialog">
               <i data-lucide="user-plus" aria-hidden="true"></i>
               <span>Add Alumni</span>
             </button>
@@ -457,6 +469,25 @@
             <option value="epic">Epic</option>
             <option value="legendary">Legendary</option>
           </select>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-experience" class="form-label">Experience (years)</label>
+          <input type="number" id="admin-field-experience" name="experience" class="form-input" min="0" max="70" step="1" value="0">
+        </div>
+        <div class="form-group">
+          <label for="admin-field-mentorship" class="form-label">Mentorship Availability</label>
+          <select id="admin-field-mentorship" name="mentorship_available" class="form-select">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-about" class="form-label">About (optional)</label>
+          <textarea id="admin-field-about" name="about" class="form-textarea" rows="3" placeholder="Short biography or career summary"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="admin-field-achievements" class="form-label">Achievements (semicolon-separated, optional)</label>
+          <input type="text" id="admin-field-achievements" name="achievements" class="form-input" placeholder="e.g. Hackathon Winner; Top Mentor">
         </div>
         <div class="dialog__actions">
           <button type="button" id="admin-alumni-cancel-btn" class="btn btn--ghost" data-dialog-close="admin-alumni-dialog">Cancel</button>
@@ -617,6 +648,9 @@
       </form>
     </div>
   </dialog>
+
+  <!-- SheetJS 0.20.3 (pinned CDN for .xlsx/.xls import & template download) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 
   <!-- Application entry point (ES6 module) -->
   <script type="module" src="../js/app.js"></script>

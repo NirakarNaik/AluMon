@@ -575,8 +575,12 @@ async function initCurrentPage(page) {
       syncFavouriteButtons();
       break;
     }
+    case "admin": {
+      const { initAdminPage } = await import("./admin.js");
+      initAdminPage();
+      break;
+    }
     case "landing":
-    case "admin":
     default:
       break;
   }

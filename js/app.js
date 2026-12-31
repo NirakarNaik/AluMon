@@ -5,9 +5,9 @@
  * dialog controls, and dynamically loads only the modules needed by that page.
  */
 
-import { initData, getDataNotice, getAllAlumni } from "./data.js";
+import { initData, getDataNotice, getAllAlumni, getUniqueValues, subscribeAlumniChange } from "./data.js";
 import { getStoredTheme, saveStoredTheme } from "./storage.js";
-import { setText, showNotice } from "./utils.js";
+import { debounce, setText, showNotice } from "./utils.js";
 
 /**
  * Maps user-facing theme names ("light" | "dark") to the CSS theme attribute.
@@ -380,18 +380,202 @@ function updateSharedCounts() {
 }
 
 /* --------------------------------------------------------------------------
- * Page-Specific Initializer (Phase 1 stub; expanded in Phases 2–5)
+ * Phase 2 Page Initializers
  * -------------------------------------------------------------------------- */
 
+async function initDirectoryPage() {
+  const [
+    { createAlumniCard, renderAlumniGrid, bindCardActions, bindDirectoryViewToggle },
+    { renderFavouritesSection, subscribeFavouritesChange },
+    { searchAlumni },
+    { DEFAULT_FILTERS, filterAlumni, countActiveFilters, sortAlumni, populateSelectOptions },
+    { openProfileDialog }
+  ] = await Promise.all([
+    import("./alumni.js"),
+    import("./favourites.js"),
+    import("./search.js"),
+    import("./filters.js"),
+    import("./profile.js")
+  ]);
+
+  const grid = document.getElementById("alumni-cards-grid");
+  const emptyState = document.getElementById("dex-empty-state");
+  const form = document.getElementById("dex-filter-form");
+  const searchInput = document.getElementById("dex-search-input");
+  const sortSelect = document.getElementById("dex-sort-select");
+  const activeCountEl = document.getElementById("dex-active-filter-count");
+  const resultsCountEl = document.getElementById("dex-results-count");
+  const totalCountEl = document.getElementById("dex-total-count");
+  const featuredCountEl = document.getElementById("dex-featured-count");
+
+  const filterElements = {
+    name: document.getElementById("filter-name"),
+    company: document.getElementById("filter-company"),
+    graduationYear: document.getElementById("filter-graduation-year"),
+    techStack: document.getElementById("filter-tech-stack"),
+    designation: document.getElementById("filter-designation"),
+    city: document.getElementById("filter-city"),
+    country: document.getElementById("filter-country"),
+    rarity: document.getElementById("filter-rarity"),
+    mentorshipAvailable: document.getElementById("filter-mentorship")
+  };
+
+  const refreshFilterDropdowns = () => {
+    populateSelectOptions(filterElements.company, getUniqueValues("company"), "All Companies");
+    populateSelectOptions(filterElements.graduationYear, getUniqueValues("graduationYear"), "All Years");
+    populateSelectOptions(filterElements.techStack, getUniqueValues("techStack"), "All Technologies");
+    populateSelectOptions(filterElements.designation, getUniqueValues("designation"), "All Designations");
+    populateSelectOptions(filterElements.city, getUniqueValues("city"), "All Cities");
+    populateSelectOptions(filterElements.country, getUniqueValues("country"), "All Countries");
+  };
+
+  const readCurrentFilters = () => ({
+    ...DEFAULT_FILTERS,
+    name: filterElements.name?.value || "",
+    company: filterElements.company?.value || "",
+    graduationYear: filterElements.graduationYear?.value || "",
+    techStack: filterElements.techStack?.value || "",
+    designation: filterElements.designation?.value || "",
+    city: filterElements.city?.value || "",
+    country: filterElements.country?.value || "",
+    rarity: filterElements.rarity?.value || "",
+    mentorshipAvailable: filterElements.mentorshipAvailable?.value || ""
+  });
+
+  const renderDirectory = () => {
+    const allAlumni = getAllAlumni();
+    const featuredCount = allAlumni.filter(
+      (person) => person.rarity === "legendary" || person.rarity === "epic"
+    ).length;
+
+    if (totalCountEl) setText(totalCountEl, allAlumni.length);
+    if (featuredCountEl) setText(featuredCountEl, featuredCount);
+
+    const query = searchInput?.value || "";
+    const filters = readCurrentFilters();
+    const sortKey = sortSelect?.value || "featured";
+
+    const searched = searchAlumni(allAlumni, query);
+    const filtered = filterAlumni(searched, filters);
+    const sorted = sortAlumni(filtered, sortKey);
+
+    const activeCount = countActiveFilters(filters) + (query.trim() ? 1 : 0);
+    if (activeCountEl) {
+      setText(activeCountEl, `${activeCount} ${activeCount === 1 ? "filter" : "filters"} active`);
+    }
+    if (resultsCountEl) setText(resultsCountEl, sorted.length);
+
+    renderAlumniGrid(grid, sorted, {
+      emptyState,
+      cardBuilder: (person) => createAlumniCard(person, { idPrefix: "alumni-card" })
+    });
+  };
+
+  const refreshFavourites = () => {
+    renderFavouritesSection((person) =>
+      createAlumniCard(person, { idPrefix: "fav-alumni-card" })
+    );
+  };
+
+  const clearAllFilters = () => {
+    if (form) form.reset();
+    if (searchInput) searchInput.value = "";
+    Object.values(filterElements).forEach((el) => {
+      if (el) el.value = "";
+    });
+    if (sortSelect) sortSelect.value = "featured";
+    renderDirectory();
+  };
+
+  // Pre-fill search input when redirected from Quick Search (?q=...)
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get("q");
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+  }
+
+  refreshFilterDropdowns();
+  bindCardActions({ onViewProfile: openProfileDialog });
+  bindDirectoryViewToggle();
+
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderDirectory();
+    });
+    form.addEventListener("reset", () => {
+      window.setTimeout(renderDirectory, 0);
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", debounce(renderDirectory, 160));
+  }
+
+  if (filterElements.name) {
+    filterElements.name.addEventListener("input", debounce(renderDirectory, 160));
+  }
+
+  Object.entries(filterElements).forEach(([key, el]) => {
+    if (el && key !== "name") {
+      el.addEventListener("change", renderDirectory);
+    }
+  });
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", renderDirectory);
+  }
+
+  document.querySelectorAll("[data-action='clear-filters']").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      clearAllFilters();
+    });
+  });
+
+  subscribeFavouritesChange(refreshFavourites);
+  subscribeAlumniChange(() => {
+    refreshFilterDropdowns();
+    renderDirectory();
+    refreshFavourites();
+  });
+
+  renderDirectory();
+  refreshFavourites();
+}
+
+async function initProfilePage() {
+  const [{ bindCardActions }, { initStandaloneProfilePage }] = await Promise.all([
+    import("./alumni.js"),
+    import("./profile.js")
+  ]);
+  bindCardActions();
+  initStandaloneProfilePage();
+}
+
 async function initCurrentPage(page) {
-  // Feature modules are loaded dynamically per page in Phases 2–5.
+  if (page !== "landing") {
+    const { initGlobalSearch } = await import("./search.js");
+    initGlobalSearch();
+  }
+
   switch (page) {
-    case "landing":
-    case "dashboard":
     case "directory":
-    case "map":
-    case "mentorship":
+      await initDirectoryPage();
+      break;
     case "profile":
+      await initProfilePage();
+      break;
+    case "dashboard":
+    case "map":
+    case "mentorship": {
+      const { bindCardActions } = await import("./alumni.js");
+      const { syncFavouriteButtons } = await import("./favourites.js");
+      bindCardActions();
+      syncFavouriteButtons();
+      break;
+    }
+    case "landing":
     case "admin":
     default:
       break;

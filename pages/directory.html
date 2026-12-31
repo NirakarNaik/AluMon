@@ -302,6 +302,13 @@
                 </div>
 
                 <div class="form-group">
+                  <label for="filter-city" class="form-label">City</label>
+                  <select id="filter-city" name="city" class="form-select" data-filter-key="city">
+                    <option value="">All Cities</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
                   <label for="filter-country" class="form-label">Country</label>
                   <select id="filter-country" name="country" class="form-select" data-filter-key="country">
                     <option value="">All Countries</option>
@@ -351,8 +358,11 @@
                     <option value="featured" selected>Featured</option>
                     <option value="rarity-desc">Rarity: Legendary to Common</option>
                     <option value="name-asc">Name: A to Z</option>
+                    <option value="name-desc">Name: Z to A</option>
                     <option value="year-desc">Graduation Year: Newest</option>
                     <option value="year-asc">Graduation Year: Oldest</option>
+                    <option value="experience-desc">Experience: Most</option>
+                    <option value="experience-asc">Experience: Least</option>
                     <option value="company-asc">Company: A to Z</option>
                   </select>
                 </div>

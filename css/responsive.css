@@ -59,6 +59,22 @@
   body[data-page="dashboard"] .analytics-grid > .chart-card {
     grid-column: auto;
   }
+
+  body[data-page="landing"] .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="landing"] .feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="landing"] #feature-alumondex,
+  body[data-page="landing"] #feature-worldquest,
+  body[data-page="landing"] #feature-mentorgym,
+  body[data-page="landing"] #feature-dashboard {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 960px) {
@@ -119,6 +135,10 @@
     grid-template-columns: 1fr;
   }
 
+  body[data-page="landing"] .feature-list {
+    grid-template-columns: 1fr;
+  }
+
   .feature-card--reverse .feature-card__content {
     order: 0;
   }
@@ -160,6 +180,10 @@
   .result-summary,
   body[data-page="dashboard"] .stats-grid,
   body[data-page="dashboard"] .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="landing"] .stats-grid {
     grid-template-columns: 1fr;
   }
 

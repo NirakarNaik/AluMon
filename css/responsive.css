@@ -132,6 +132,10 @@
     grid-template-columns: 1fr;
   }
 
+  body[data-page="admin"] .import-summary {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     text-align: center;

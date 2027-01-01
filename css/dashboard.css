@@ -856,6 +856,35 @@ body[data-page="mentorship"] .requests-list > .empty-state {
   gap: 16px;
 }
 
+/* ---------- Bento Grid Accents (Admin Summary) ---------- */
+body[data-page="admin"] .admin-header__stats .mini-stat {
+  background: linear-gradient(135deg, var(--cream) 0%, #fff4c2 100%);
+}
+
+[data-theme="twilight"] body[data-page="admin"] .admin-header__stats .mini-stat {
+  background: linear-gradient(135deg, rgba(18, 29, 51, 0.94) 0%, rgba(255, 203, 5, 0.16) 100%);
+}
+
+body[data-page="admin"] .import-summary {
+  grid-template-columns: 1.45fr 1fr 1fr;
+}
+
+body[data-page="admin"] #import-summary-success {
+  background: linear-gradient(135deg, var(--surface-tint) 0%, rgba(77, 173, 91, 0.22) 100%);
+}
+
+body[data-page="admin"] #import-summary-duplicates {
+  background: linear-gradient(135deg, var(--surface-tint) 0%, rgba(255, 203, 5, 0.22) 100%);
+}
+
+body[data-page="admin"] #import-summary-invalid {
+  background: linear-gradient(135deg, var(--surface-tint) 0%, rgba(227, 53, 13, 0.18) 100%);
+}
+
+body[data-page="admin"] #import-summary-success .stat-card__value {
+  font-size: 2.5rem;
+}
+
 .expected-columns__title {
   font-size: 0.96rem;
   font-weight: 900;

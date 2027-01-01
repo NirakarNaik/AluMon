@@ -6,8 +6,12 @@
  * never uses innerHTML for untrusted data.
  */
 
-import { getAllAlumni, getAlumniById } from "./data.js";
-import { syncFavouriteButtons } from "./favourites.js";
+import { CURRENT_USER, getAlumniById } from "./data.js";
+import { getFavouriteIds, syncFavouriteButtons } from "./favourites.js";
+import {
+  getStoredMentorshipRequests,
+  getStoredReferralRequests
+} from "./storage.js";
 import {
   ALLOWED_RARITIES,
   buildAvatarFallbackUrl,
@@ -274,7 +278,167 @@ export function openProfileDialog(alumniId) {
 }
 
 /**
- * Renders the standalone pages/profile.html view from `?id=<alumniId>`.
+ * Renders the logged-in student's own profile when pages/profile.html is
+ * opened without an alumni `?id=` query parameter.
+ */
+function renderSelfProfile(container) {
+  const locationLabel = [CURRENT_USER.city, CURRENT_USER.country]
+    .filter(Boolean)
+    .join(", ");
+
+  document.title = `${CURRENT_USER.name} | ALUMON Profile`;
+  setText("#top-header-title", "My Profile");
+  setText("#breadcrumb-nav .breadcrumb__current", "My Profile");
+
+  const backLink = document.getElementById("profile-back-link");
+  if (backLink) {
+    backLink.setAttribute("href", "dashboard.html");
+    const label = backLink.querySelector("span");
+    if (label) label.textContent = "Back to Dashboard";
+  }
+
+  container.dataset.alumniId = CURRENT_USER.id;
+  container.dataset.rarity = "rare";
+  container.dataset.company = "";
+  container.dataset.designation = CURRENT_USER.role;
+  container.dataset.graduationYear = "";
+  container.dataset.techStack = "";
+  container.dataset.city = CURRENT_USER.city;
+  container.dataset.country = CURRENT_USER.country;
+  container.dataset.mentorAvailable = "false";
+  container.dataset.demo = "false";
+
+  const avatar = document.getElementById("profile-avatar");
+  if (avatar) {
+    avatar.setAttribute("src", buildAvatarFallbackUrl(CURRENT_USER.name, "rare"));
+    avatar.setAttribute("alt", `${CURRENT_USER.name} portrait`);
+  }
+
+  const rarityBadge = document.getElementById("profile-rarity-badge");
+  if (rarityBadge) {
+    rarityBadge.className = "badge badge--rarity badge--rare";
+    rarityBadge.dataset.rarity = "rare";
+    rarityBadge.textContent = "Student Trainer";
+  }
+
+  const availBadge = document.getElementById("profile-availability-badge");
+  if (availBadge) {
+    availBadge.className = "badge badge--availability badge--available";
+    availBadge.textContent = CURRENT_USER.role;
+  }
+
+  const demoBadge = container.querySelector(".profile-detail__badges .badge--skill");
+  if (demoBadge) demoBadge.hidden = true;
+
+  setText("#profile-name", CURRENT_USER.name);
+  setText("#profile-designation", CURRENT_USER.role);
+
+  const companyEl = document.getElementById("profile-company");
+  if (companyEl) {
+    companyEl.textContent = "";
+    companyEl.hidden = true;
+  }
+
+  const yearEl = document.getElementById("profile-year");
+  if (yearEl) yearEl.hidden = true;
+
+  const locationSpan = document.querySelector("#profile-location span");
+  if (locationSpan) {
+    locationSpan.textContent = locationLabel || "Location unavailable";
+  }
+
+  const identityBox = container.querySelector(".profile-detail__identity");
+  upsertMetaRow(identityBox, "profile-experience-meta", "Experience", "");
+  upsertMetaRow(
+    identityBox,
+    "profile-email-meta",
+    "Email",
+    isValidEmail(CURRENT_USER.email) ? CURRENT_USER.email : "",
+    true
+  );
+
+  // Hide alumni-only actions when viewing your own student profile.
+  for (const id of [
+    "profile-mentorship-btn",
+    "profile-referral-btn",
+    "profile-fav-btn",
+    "profile-linkedin-link"
+  ]) {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  }
+
+  setText("#profile-about-text", CURRENT_USER.about);
+
+  setText("#profile-experience-heading", "Status");
+  const statusList = document.getElementById("profile-experience-list");
+  if (statusList) {
+    clearElement(statusList);
+    statusList.append(
+      createElement("li", {
+        className: "timeline__item",
+        children: [
+          createElement("p", {
+            className: "timeline__role",
+            text: CURRENT_USER.role
+          }),
+          createElement("p", {
+            className: "timeline__org",
+            text: locationLabel || "Location unavailable"
+          }),
+          createElement("p", {
+            className: "timeline__period",
+            text: "Current"
+          }),
+          createElement("p", {
+            className: "timeline__summary",
+            text: "Exploring alumni journeys, mentors, and global opportunities on ALUMON."
+          })
+        ]
+      })
+    );
+  }
+
+  const skillsSection = document.getElementById("profile-skills-section");
+  if (skillsSection) skillsSection.hidden = true;
+
+  const favCount = getFavouriteIds().length;
+  const mentorCount = getStoredMentorshipRequests().length;
+  const referralCount = getStoredReferralRequests().length;
+  setText("#profile-achievements-heading", "Activity Summary");
+  renderBadgesList(
+    document.getElementById("profile-achievements-list"),
+    [
+      `${favCount} Saved Alumni`,
+      `${mentorCount} Mentorship ${mentorCount === 1 ? "Request" : "Requests"}`,
+      `${referralCount} Referral ${referralCount === 1 ? "Request" : "Requests"}`
+    ],
+    "badge--achievement",
+    "No activity yet"
+  );
+
+  setText("#profile-mentorship-heading", "Location");
+  const mentorInfoBadge = document.querySelector("#profile-mentorship-section .badge--availability");
+  if (mentorInfoBadge) {
+    mentorInfoBadge.className = "badge badge--availability badge--available";
+    mentorInfoBadge.textContent = locationLabel;
+  }
+  const mentorInfoText = document.querySelector("#profile-mentorship-section .info-card__text");
+  if (mentorInfoText) {
+    mentorInfoText.textContent = `Discover alumni connected to ${CURRENT_USER.city} on WorldQuest.`;
+  }
+  const mapLink = document.getElementById("profile-worldquest-link");
+  if (mapLink) {
+    const label = mapLink.querySelector("span");
+    mapLink.hidden = false;
+    mapLink.setAttribute("href", `map.html?city=${encodeURIComponent(CURRENT_USER.city)}`);
+    if (label) label.textContent = `Explore ${CURRENT_USER.city} on WorldQuest`;
+  }
+}
+
+/**
+ * Renders the standalone pages/profile.html view from `?id=<alumniId>`,
+ * or the logged-in student's own profile when no `?id=` is given.
  */
 export function initStandaloneProfilePage() {
   const container = document.getElementById("alumni-profile-view");
@@ -282,7 +446,13 @@ export function initStandaloneProfilePage() {
 
   const params = new URLSearchParams(window.location.search);
   const requestedId = cleanString(params.get("id"));
-  const alumni = requestedId ? getAlumniById(requestedId) : getAllAlumni()[0] || null;
+
+  if (!requestedId || requestedId === CURRENT_USER.id) {
+    renderSelfProfile(container);
+    return;
+  }
+
+  const alumni = getAlumniById(requestedId);
 
   if (!alumni) {
     clearElement(container);

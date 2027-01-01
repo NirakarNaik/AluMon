@@ -7,6 +7,7 @@
  */
 
 import {
+  CURRENT_USER,
   initData,
   getDataNotice,
   getAllAlumni,
@@ -15,7 +16,7 @@ import {
 } from "./data.js";
 import { initTheme } from "./theme.js";
 import { initEffects } from "./effects.js";
-import { debounce, setText, showNotice } from "./utils.js";
+import { buildAvatarFallbackUrl, debounce, setText, showNotice } from "./utils.js";
 
 /* --------------------------------------------------------------------------
  * Shared Accessible Dialog Helpers
@@ -76,6 +77,52 @@ function wireSharedDialogs() {
     mobileDialog.addEventListener("close", () => {
       mobileBtn.setAttribute("aria-expanded", "false");
     });
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Sync Current Student Identity Across Shared Shell
+ * -------------------------------------------------------------------------- */
+
+function syncCurrentUserUI() {
+  const avatarSrc = buildAvatarFallbackUrl(CURRENT_USER.name, "rare");
+  const avatarAlt = `${CURRENT_USER.name} avatar`;
+  const firstName = CURRENT_USER.name.split(/\s+/)[0] || CURRENT_USER.name;
+
+  const sidebarProfile = document.getElementById("sidebar-user-profile");
+  if (sidebarProfile) {
+    const img = sidebarProfile.querySelector("img");
+    if (img) {
+      img.setAttribute("src", avatarSrc);
+      img.setAttribute("alt", avatarAlt);
+    }
+    setText(sidebarProfile.querySelector(".sidebar__profile-name"), CURRENT_USER.name);
+    setText(sidebarProfile.querySelector(".sidebar__profile-role"), CURRENT_USER.role);
+  }
+
+  const headerProfile = document.getElementById("header-user-profile");
+  if (headerProfile) {
+    const img = headerProfile.querySelector("img");
+    if (img) {
+      img.setAttribute("src", avatarSrc);
+      img.setAttribute("alt", avatarAlt);
+    }
+    setText(headerProfile.querySelector(".user-menu__name"), CURRENT_USER.name);
+    setText(
+      headerProfile.querySelector(".user-menu__role"),
+      `${CURRENT_USER.role} · ${CURRENT_USER.city}`
+    );
+  }
+
+  const welcomeHeading = document.getElementById("welcome-heading");
+  if (welcomeHeading) {
+    setText(welcomeHeading, `Welcome back, ${firstName}!`);
+  }
+
+  const trainerAvatar = document.getElementById("trainer-avatar");
+  if (trainerAvatar) {
+    trainerAvatar.setAttribute("src", avatarSrc);
+    trainerAvatar.setAttribute("alt", avatarAlt);
   }
 }
 
@@ -326,6 +373,7 @@ async function bootstrap() {
   const page = document.body.dataset.page || "landing";
 
   initData();
+  syncCurrentUserUI();
   initTheme({ onCloseSettings: () => closeDialog("settings-dialog") });
   wireSharedDialogs();
   initEffects(page);

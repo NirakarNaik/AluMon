@@ -24,6 +24,23 @@ import {
 } from "./utils.js";
 
 /**
+ * Current student profile shown in the navigation shell and on
+ * pages/profile.html when opened without an alumni `?id=` parameter.
+ */
+export const CURRENT_USER = Object.freeze({
+  id: "self",
+  name: "Nirakar Naik",
+  initials: "NN",
+  role: "1st Year Student",
+  city: "Bengaluru",
+  country: "India",
+  email: "connect.nirakar@gmail.com",
+  github: "https://github.com/NirakarNaik",
+  about:
+    "1st year student based in Bengaluru exploring alumni stories, mentors, and career paths on ALUMON."
+});
+
+/**
  * 24 fictional alumni records for demo seeding.
  * IDs 101–106 match the static demo profiles referenced by the HTML pages.
  * IDs 123 and 124 intentionally omit coordinates to exercise WorldQuest's

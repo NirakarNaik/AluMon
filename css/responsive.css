@@ -22,6 +22,43 @@
   .map-filters__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  body[data-page="dashboard"] .stats-grid,
+  body[data-page="dashboard"] .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  body[data-page="dashboard"] #action-explore-alumondex,
+  body[data-page="dashboard"] #action-open-worldquest,
+  body[data-page="dashboard"] #action-find-mentor,
+  body[data-page="dashboard"] #action-view-favourites {
+    grid-column: auto;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  body[data-page="dashboard"] .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="dashboard"] #activity-recent-alumni,
+  body[data-page="dashboard"] #activity-mentorship-requests {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="dashboard"] #activity-unlocked-achievements {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="dashboard"] .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="dashboard"] .analytics-grid > .chart-card {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 960px) {
@@ -52,6 +89,16 @@
   .mentor-grid,
   .import-summary {
     grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .activity-grid,
+  body[data-page="dashboard"] .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .activity-panel,
+  body[data-page="dashboard"] .analytics-grid > .chart-card {
+    grid-column: auto;
   }
 
   .hero {
@@ -110,7 +157,9 @@
   .filter-panel__grid,
   .hotspots-grid,
   .map-filters__grid,
-  .result-summary {
+  .result-summary,
+  body[data-page="dashboard"] .stats-grid,
+  body[data-page="dashboard"] .quick-actions-grid {
     grid-template-columns: 1fr;
   }
 

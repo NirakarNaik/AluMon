@@ -360,6 +360,158 @@
   text-align: center;
 }
 
+/* ---------- Bento Grid System (Dashboard) ---------- */
+body[data-page="dashboard"] .stats-grid {
+  grid-template-columns: 1.55fr 1fr 1fr 1fr;
+}
+
+body[data-page="dashboard"] .stat-card {
+  justify-content: space-between;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+body[data-page="dashboard"] .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+body[data-page="dashboard"] .stats-grid .stat-card:first-child {
+  background: linear-gradient(135deg, var(--surface-tint) 0%, #fff4c2 100%);
+}
+
+[data-theme="twilight"] body[data-page="dashboard"] .stats-grid .stat-card:first-child {
+  background: linear-gradient(135deg, rgba(18, 29, 51, 0.94) 0%, rgba(255, 203, 5, 0.16) 100%);
+}
+
+body[data-page="dashboard"] .stats-grid .stat-card:first-child .stat-card__value {
+  font-size: 2.65rem;
+}
+
+body[data-page="dashboard"] .stats-grid .stat-card:first-child .stat-card__footer {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+body[data-page="dashboard"] .stat-card__trend {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--line);
+  background: rgba(77, 173, 91, 0.16);
+}
+
+body[data-page="dashboard"] .quick-actions-grid {
+  grid-template-columns: 1.35fr 1.1fr 0.95fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+body[data-page="dashboard"] #action-explore-alumondex,
+body[data-page="dashboard"] #action-open-worldquest {
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px;
+}
+
+body[data-page="dashboard"] #action-explore-alumondex {
+  grid-column: 1;
+}
+
+body[data-page="dashboard"] #action-open-worldquest {
+  grid-column: 2;
+}
+
+body[data-page="dashboard"] #action-find-mentor {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+body[data-page="dashboard"] #action-view-favourites {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+body[data-page="dashboard"] #action-explore-alumondex .action-card__icon,
+body[data-page="dashboard"] #action-open-worldquest .action-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+body[data-page="dashboard"] #action-explore-alumondex .action-card__title,
+body[data-page="dashboard"] #action-open-worldquest .action-card__title {
+  font-size: 1.2rem;
+}
+
+body[data-page="dashboard"] #action-explore-alumondex .action-card__arrow,
+body[data-page="dashboard"] #action-open-worldquest .action-card__arrow {
+  align-self: flex-end;
+}
+
+body[data-page="dashboard"] #action-open-worldquest .action-card__icon {
+  background: var(--poke-green);
+  color: #fffdf5;
+}
+
+body[data-page="dashboard"] #action-find-mentor .action-card__icon {
+  background: var(--poke-purple);
+  color: #fffdf5;
+}
+
+body[data-page="dashboard"] #action-view-favourites .action-card__icon {
+  background: var(--poke-yellow);
+  color: #1c2333;
+}
+
+body[data-page="dashboard"] .activity-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+body[data-page="dashboard"] #activity-recent-alumni {
+  grid-column: span 8;
+  order: 1;
+}
+
+body[data-page="dashboard"] #activity-unlocked-achievements {
+  grid-column: span 4;
+  order: 2;
+}
+
+body[data-page="dashboard"] #activity-mentorship-requests {
+  grid-column: span 12;
+  order: 3;
+}
+
+body[data-page="dashboard"] #recent-requests-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+body[data-page="dashboard"] #recent-requests-list .activity-list__item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--line-soft);
+  background: var(--surface-alt);
+}
+
+body[data-page="dashboard"] .analytics-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+body[data-page="dashboard"] .analytics-grid > .chart-card:nth-child(4n + 1),
+body[data-page="dashboard"] .analytics-grid > .chart-card:nth-child(4n + 4) {
+  grid-column: span 7;
+}
+
+body[data-page="dashboard"] .analytics-grid > .chart-card:nth-child(4n + 2),
+body[data-page="dashboard"] .analytics-grid > .chart-card:nth-child(4n + 3) {
+  grid-column: span 5;
+}
+
 /* ---------- WorldQuest Map Page ---------- */
 .map-workspace {
   display: flex;

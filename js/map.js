@@ -32,6 +32,39 @@ const RARITY_COLOR = Object.freeze({
 const DEFAULT_CENTER = [20.5937, 78.9629];
 const DEFAULT_ZOOM = 2;
 
+const LOCATION_ALIASES = Object.freeze({
+  bengaluru: ["bangalore", "blr"],
+  mumbai: ["bombay"],
+  chennai: ["madras"],
+  gurugram: ["gurgaon"],
+  usa: ["united states", "united states of america", "us", "america"],
+  uk: ["united kingdom", "britain", "great britain", "england"],
+  uae: ["united arab emirates"]
+});
+
+function cleanSearchText(value) {
+  return normalizeText(String(value ?? "").replace(/[,./-]+/g, " "));
+}
+
+function getLocationSearchText(person) {
+  const city = cleanSearchText(person.city);
+  const country = cleanSearchText(person.country);
+  const extras = [
+    ...(LOCATION_ALIASES[city] || []),
+    ...(LOCATION_ALIASES[country] || [])
+  ];
+  return [city, country, ...extras].filter(Boolean).join(" ");
+}
+
+function matchesLocationQuery(person, rawQuery) {
+  const query = cleanSearchText(rawQuery);
+  if (!query) return true;
+  const haystack = getLocationSearchText(person);
+  if (haystack.includes(query)) return true;
+  const tokens = query.split(" ").filter(Boolean);
+  return tokens.every((token) => haystack.includes(token));
+}
+
 let mapInitialized = false;
 let leafletMap = null;
 let clusterLayer = null;
@@ -169,6 +202,9 @@ export function initWorldQuestMap() {
 
     leafletMap.addLayer(clusterLayer);
 
+    // Ensure Leaflet measures the visible container accurately after CSS layout.
+    window.setTimeout(() => leafletMap?.invalidateSize(), 120);
+
     if (!hasCluster) {
       reportMissingLibrary("Leaflet.markercluster (markers will still show without clustering)");
     }
@@ -188,7 +224,7 @@ export function initWorldQuestMap() {
   }
 
   function getFilteredAlumni() {
-    const query = normalizeText(searchInput?.value || "");
+    const query = searchInput?.value || "";
     const year = cleanString(yearSelect?.value || "");
     const company = normalizeText(companySelect?.value || "");
     const skill = normalizeText(stackSelect?.value || "");
@@ -196,10 +232,7 @@ export function initWorldQuestMap() {
     const mentorship = normalizeText(mentorshipSelect?.value || "");
 
     return getAllAlumni().filter((person) => {
-      if (query) {
-        const locationHaystack = normalizeText(`${person.city} ${person.country}`);
-        if (!locationHaystack.includes(query)) return false;
-      }
+      if (query && !matchesLocationQuery(person, query)) return false;
       if (year && cleanString(person.graduationYear) !== year) return false;
       if (company && normalizeText(person.company) !== company) return false;
       if (country && normalizeText(person.country) !== country) return false;
@@ -211,6 +244,46 @@ export function initWorldQuestMap() {
       if (mentorship === "false" && person.mentorshipAvailable) return false;
       return true;
     });
+  }
+
+  function hasActiveFilters() {
+    return Boolean(
+      cleanSearchText(searchInput?.value || "") ||
+      cleanString(yearSelect?.value || "") ||
+      cleanString(companySelect?.value || "") ||
+      cleanString(stackSelect?.value || "") ||
+      cleanString(countrySelect?.value || "") ||
+      cleanString(mentorshipSelect?.value || "")
+    );
+  }
+
+  function resetMapViewport() {
+    if (!leafletMap || mapContainer.hidden) return;
+    const lat = Number(mapContainer.dataset.defaultLat) || DEFAULT_CENTER[0];
+    const lng = Number(mapContainer.dataset.defaultLng) || DEFAULT_CENTER[1];
+    const zoom = Number(mapContainer.dataset.defaultZoom) || DEFAULT_ZOOM;
+    leafletMap.setView([lat, lng], zoom, { animate: true });
+  }
+
+  function fitMapToGroups(cityGroups) {
+    if (!leafletMap || mapContainer.hidden) return;
+    if (!hasActiveFilters()) {
+      resetMapViewport();
+      return;
+    }
+    if (cityGroups.length === 0) return;
+    if (cityGroups.length === 1) {
+      leafletMap.setView([cityGroups[0].lat, cityGroups[0].lng], 6, { animate: true });
+      return;
+    }
+    const bounds = cityGroups.map((g) => [g.lat, g.lng]);
+    if (typeof window.L?.latLngBounds === "function") {
+      leafletMap.fitBounds(window.L.latLngBounds(bounds), {
+        padding: [48, 48],
+        maxZoom: 6,
+        animate: true
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -567,7 +640,8 @@ export function initWorldQuestMap() {
 
   let currentCityGroups = [];
 
-  function refreshMap() {
+  function refreshMap(options = {}) {
+    const { fitView = false } = options;
     const filtered = getFilteredAlumni();
     const mapped = filtered.filter((p) => hasValidCoordinates(p.latitude, p.longitude));
     const unmapped = filtered.filter((p) => !hasValidCoordinates(p.latitude, p.longitude));
@@ -580,7 +654,7 @@ export function initWorldQuestMap() {
     if (topCityEl) topCityEl.textContent = currentCityGroups[0]?.city || "—";
 
     if (emptyState) {
-      emptyState.hidden = mapped.length > 0;
+      emptyState.hidden = mapped.length > 0 || mapContainer.hidden;
     }
 
     renderMarkers(currentCityGroups);
@@ -594,6 +668,10 @@ export function initWorldQuestMap() {
       currentCityGroups[0] ||
       null;
     renderCityPanel(nextCity);
+
+    if (fitView) {
+      fitMapToGroups(currentCityGroups);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -604,7 +682,9 @@ export function initWorldQuestMap() {
     const isList = mode === "list";
     mapContainer.hidden = isList;
     if (listViewEl) listViewEl.hidden = !isList;
-    if (emptyState && isList) emptyState.hidden = true;
+    if (emptyState) {
+      emptyState.hidden = isList || currentCityGroups.length > 0;
+    }
 
     if (viewMapBtn) {
       viewMapBtn.classList.toggle("is-active", !isList);
@@ -630,14 +710,7 @@ export function initWorldQuestMap() {
   if (zoomInBtn) zoomInBtn.addEventListener("click", () => leafletMap?.zoomIn());
   if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => leafletMap?.zoomOut());
   if (resetMapBtn) {
-    resetMapBtn.addEventListener("click", () => {
-      if (leafletMap) {
-        const lat = Number(mapContainer.dataset.defaultLat) || DEFAULT_CENTER[0];
-        const lng = Number(mapContainer.dataset.defaultLng) || DEFAULT_CENTER[1];
-        const zoom = Number(mapContainer.dataset.defaultZoom) || DEFAULT_ZOOM;
-        leafletMap.setView([lat, lng], zoom, { animate: true });
-      }
-    });
+    resetMapBtn.addEventListener("click", resetMapViewport);
   }
 
   const clearAllFilters = () => {
@@ -646,25 +719,29 @@ export function initWorldQuestMap() {
     [yearSelect, companySelect, stackSelect, countrySelect, mentorshipSelect].forEach((el) => {
       if (el) el.value = "";
     });
-    refreshMap();
+    selectedCityKey = null;
+    refreshMap({ fitView: true });
   };
 
   if (filterForm) {
     filterForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      refreshMap();
+      refreshMap({ fitView: true });
     });
     filterForm.addEventListener("reset", () => {
-      window.setTimeout(refreshMap, 0);
+      window.setTimeout(() => {
+        selectedCityKey = null;
+        refreshMap({ fitView: true });
+      }, 0);
     });
   }
 
   if (searchInput) {
-    searchInput.addEventListener("input", debounce(refreshMap, 160));
+    searchInput.addEventListener("input", debounce(() => refreshMap({ fitView: true }), 160));
   }
 
   [yearSelect, companySelect, stackSelect, countrySelect, mentorshipSelect].forEach((el) => {
-    if (el) el.addEventListener("change", refreshMap);
+    if (el) el.addEventListener("change", () => refreshMap({ fitView: true }));
   });
 
   document.querySelectorAll("[data-action='clear-map-filters']").forEach((btn) => {

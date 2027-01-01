@@ -127,6 +127,11 @@
     grid-column: auto;
   }
 
+  body[data-page="mentorship"] .mentor-header__stats,
+  body[data-page="mentorship"] .requests-list {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     text-align: center;
